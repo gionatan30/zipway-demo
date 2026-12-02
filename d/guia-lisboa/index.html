@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="pt-PT" data-tema="lisboa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hotel Sete Luas</title>
+<meta name="description" content="Guia digital do alojamento Hotel Sete Luas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23111827%27/%3E%3Ctext x=%2716%27 y=%2721.5%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2713%27 text-anchor=%27middle%27 fill=%27%23e5ecf4%27%3EZW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Young+Serif&display=swap">
+<link rel="preload" as="image" href="media/quarto-poster.jpg">
+<style>/* Guia digital do quarto — Zipway
+   Um só modelo, um tema por alojamento (data-tema no <html>).
+   Porto: cal azulada, cobalto de azulejo e ouro velho (os ourives). Pins em forma de azulejo.
+   Lisboa: noite azul, luar e latão. Sete fases da lua marcam as sete partes do guia. */
+
+:root {
+  --bg: #F7F7F4; --surface: #FFFFFF; --line: #DCE1EA; --ink: #1F2633; --muted: #5B6474;
+  --brand: #1F45A3; --brand-ink: #FFFFFF; --gold: #A3772A; --gold-ink: #7A5716; --chip: #E8EDF7; --shade: rgba(16, 24, 48, .14);
+  --display: "Young Serif", Georgia, "Times New Roman", serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r-s: 10px; --r-m: 14px; --r-l: 22px;
+  color-scheme: light;
+}
+:root[data-tema="lisboa"] {
+  --bg: #0D1322; --surface: #141C30; --line: #27324D; --ink: #ECE5D5; --muted: #A2ABC2;
+  --brand: #D3A95B; --brand-ink: #1A1408; --gold: #D3A95B; --gold-ink: #E0BC77; --chip: #1B2540; --shade: rgba(0, 0, 0, .45);
+  --display: "Gloock", Georgia, "Times New Roman", serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2.5px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+.ico { width: 20px; height: 20px; flex: none; }
+
+/* ---- moldura: no computador o guia aparece como no telemóvel ---- */
+.app { max-width: 480px; margin: 0 auto; background: var(--bg); min-height: 100vh; position: relative; }
+@media (min-width: 760px) {
+  body { background: radial-gradient(1200px 600px at 50% -10%, color-mix(in oklab, var(--brand) 14%, var(--bg)) 0%, var(--bg) 60%); }
+  .app { margin: 28px auto 48px; border-radius: 30px; overflow: clip; box-shadow: 0 30px 80px var(--shade), 0 0 0 1px var(--line); }
+}
+
+/* ---- faixa de demonstração ---- */
+.demo { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 9px max(16px, env(safe-area-inset-right)) 9px max(16px, env(safe-area-inset-left)); background: var(--chip); color: var(--muted); font-size: 13px; line-height: 1.35; }
+.demo a { color: var(--ink); font-weight: 600; white-space: nowrap; text-underline-offset: 3px; }
+
+/* ---- topo: vídeo e fotos ---- */
+.hero { position: relative; background: #000; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; max-height: 82svh; position: relative; }
+.slide img, .slide video { width: 100%; height: 100%; object-fit: cover; }
+.hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 48%, rgba(0,0,0,.72) 100%); }
+.hero-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; color: #fff; }
+.mark { display: flex; gap: 8px; align-items: center; font-size: 13px; letter-spacing: .02em; opacity: .92; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; cursor: pointer; font-weight: 600; font-size: 14px; }
+.hero-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 22px; color: #fff; pointer-events: none; }
+.hero-text h1 { font-size: clamp(38px, 11vw, 50px); letter-spacing: -.01em; }
+.hero-text p { margin-top: 6px; font-size: 15px; opacity: .9; }
+.hero-ctrl { position: absolute; right: 14px; bottom: 18px; display: flex; gap: 8px; align-items: center; }
+.count { color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; background: rgba(0,0,0,.35); padding: 4px 10px; border-radius: 999px; }
+.round { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.32); color: #fff; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.round[hidden] { display: none; }
+.dots { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; gap: 5px; justify-content: center; pointer-events: none; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.45); transition: background .2s, transform .2s; }
+.dots i.on { background: #fff; transform: scale(1.25); }
+.arrows { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .arrows { display: block; }
+  .arrows button { position: absolute; top: 50%; translate: 0 -50%; }
+  .arrows .p { left: 12px; } .arrows .n { right: 12px; }
+}
+
+/* Porto: faixa de azulejo por baixo do topo */
+.band { height: 22px; background-repeat: repeat-x; background-size: 22px 22px; }
+:root[data-tema="lisboa"] .band { height: 1px; background: linear-gradient(90deg, transparent, var(--brand), transparent); opacity: .5; }
+
+/* ---- navegação das secções ---- */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav ul { list-style: none; margin: 0; padding: 10px 16px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.nav ul::-webkit-scrollbar { display: none; }
+.nav a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 13px; border-radius: 999px; background: var(--chip); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--ink); }
+.nav a[aria-current="true"] { background: var(--brand); color: var(--brand-ink); }
+.nav .moon { width: 16px; height: 16px; }
+
+/* ---- secções ---- */
+.sec { padding: 34px 20px 8px; }
+.sec + .sec { border-top: 1px solid var(--line); margin-top: 26px; }
+.sec h2 { font-size: 30px; display: flex; align-items: center; gap: 12px; }
+.sec h2 .moon { width: 22px; height: 22px; color: var(--brand); }
+.lead { margin-top: 10px; color: var(--muted); max-width: 60ch; }
+.welcome { padding: 22px 20px 4px; font-size: 17px; line-height: 1.6; max-width: 62ch; }
+
+/* o essencial */
+.wifi { margin-top: 18px; padding: 18px 18px 16px; border-radius: var(--r-l); background: var(--surface); position: relative; box-shadow: 0 1px 0 var(--line), 0 10px 30px var(--shade); }
+:root[data-tema="porto"] .wifi { background: var(--tile) 0 0 / 22px 22px repeat; padding: 11px; border-radius: 4px; box-shadow: 0 10px 30px var(--shade); }
+:root[data-tema="porto"] .wifi-in { background: var(--surface); padding: 14px 14px 12px; border-radius: 2px; }
+:root[data-tema="lisboa"] .wifi { border: 1px solid color-mix(in oklab, var(--brand) 55%, transparent); }
+.wifi-head { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--brand); }
+.wifi dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; }
+.wifi dt { color: var(--muted); font-size: 14px; }
+.wifi dd { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: .01em; word-break: break-all; user-select: all; -webkit-user-select: all; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-weight: 600; font-size: 15px; cursor: pointer; color: var(--ink); }
+.btn.main { background: var(--brand); color: var(--brand-ink); border-color: transparent; }
+.btn.wide { width: 100%; }
+.wifi .btn { margin-top: 14px; width: 100%; }
+.times { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
+.times > div { padding: 14px 16px; }
+.times > div + div { border-left: 1px solid var(--line); }
+.times .t { font-family: var(--display); font-size: 36px; line-height: 1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.times .k { color: var(--muted); font-size: 14px; }
+.note { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.rows { list-style: none; margin: 18px 0 0; padding: 0; }
+.rows > li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 36px 1fr; gap: 2px 12px; }
+.rows > li:last-child { border-bottom: 1px solid var(--line); }
+.rows .i { grid-row: span 3; width: 36px; height: 36px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; color: var(--brand); }
+.rows .ti { font-weight: 600; }
+.rows .tx { color: var(--muted); font-size: 15px; }
+.rows .ac { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.rows .ac .btn { min-height: 42px; font-size: 14px; }
+.rows > li.go { display: block; padding: 0; }
+.rows > li.go a { display: grid; grid-template-columns: 36px 1fr 22px; gap: 2px 12px; padding: 14px 0; text-decoration: none; align-items: center; }
+.rows > li.go .i { grid-row: span 2; }
+.rows > li.go .go-i { grid-row: 1 / span 2; grid-column: 3; color: var(--muted); }
+.rows > li.go a:active { background: var(--chip); }
+.min { white-space: nowrap; color: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.min .up { color: var(--gold-ink); font-weight: 500; }
+
+/* ---- mapa ---- */
+.map { position: relative; margin: 18px -20px 0; aspect-ratio: 1; overflow: hidden; background: #ddd; touch-action: pan-y; }
+:root[data-tema="lisboa"] .map { background: #0b1120; }
+.map img { width: 100%; height: 100%; object-fit: cover; }
+.map::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, var(--bg) 0%, transparent 14%, transparent 86%, color-mix(in oklab, var(--bg) 60%, transparent) 100%); }
+.pin { position: absolute; z-index: 2; translate: -50% -50%; border: 0; padding: 0; background: none; cursor: pointer; }
+.pin.home { z-index: 3; translate: -50% -100%; }
+.leaders { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.leaders line { stroke: var(--brand); stroke-width: 1.6; vector-effect: non-scaling-stroke; opacity: .9; }
+.leaders circle { fill: var(--brand); }
+:root[data-tema="porto"] .leaders line { stroke: #fff; stroke-width: 3; } :root[data-tema="porto"] .leaders circle { fill: var(--brand); stroke: #fff; stroke-width: .25; }
+.map .leaders { animation: fade .6s .5s both; }
+.pin b { display: grid; place-items: center; width: 30px; height: 30px; font: 400 15px/1 var(--display); color: var(--brand); background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.28); }
+:root[data-tema="porto"] .pin b { border: 2px solid var(--brand); border-radius: 3px; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3.5px var(--brand), 0 4px 10px rgba(0,0,0,.3); }
+:root[data-tema="lisboa"] .pin b { border-radius: 50%; background: var(--brand); color: var(--brand-ink); box-shadow: 0 0 0 3px rgba(211,169,91,.28), 0 6px 14px rgba(0,0,0,.5); }
+.pin.home b { width: auto; padding: 0 11px; height: 32px; gap: 6px; display: flex; align-items: center; font: 600 13px/1 var(--body); background: var(--gold); color: #fff; border: 0; border-radius: 999px; }
+:root[data-tema="lisboa"] .pin.home b { background: #F3ECD9; color: #141C30; box-shadow: 0 0 0 6px rgba(243,236,217,.18), 0 0 24px rgba(243,236,217,.55); }
+.pin.drop { animation: drop .55s cubic-bezier(.2, .9, .3, 1.25) both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+.map-foot .btn { white-space: nowrap; flex: none; }
+.map-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.cards { display: flex; gap: 12px; overflow-x: auto; margin: 16px -20px 0; padding: 2px 20px 8px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.cards::-webkit-scrollbar { display: none; }
+.card { flex: 0 0 172px; scroll-snap-align: start; text-align: left; border: 0; padding: 0; background: none; cursor: pointer; }
+.card .ph { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-m); overflow: hidden; background: var(--chip); }
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.card .n { position: absolute; left: 8px; top: 8px; }
+.card .n b { width: 26px; height: 26px; font-size: 13px; }
+.card .nm { margin-top: 8px; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.card .min { margin-top: 2px; display: block; color: var(--muted); font-weight: 500; }
+
+/* mapa grande */
+.full { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; }
+.full-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); border-bottom: 1px solid var(--line); }
+.full-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; }
+.full-map { position: relative; width: 220%; max-width: 2000px; aspect-ratio: 1; }
+.full-map img { width: 100%; height: 100%; }
+
+/* ---- transportes ---- */
+.metro { margin-top: 18px; padding: 18px; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); }
+.metro .st { font-family: var(--display); font-size: 28px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lines { display: inline-flex; gap: 6px; flex-wrap: wrap; vertical-align: middle; }
+.line { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px; font: 700 13px/1 var(--body); }
+.steps { list-style: none; counter-reset: s; margin: 14px 0 0; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 18px 44px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 400 15px/1 var(--display); background: var(--chip); color: var(--brand); }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 32px; bottom: 4px; width: 2px; background: var(--line); }
+.steps .lines { margin-bottom: 6px; display: flex; }
+.sub { margin-top: 28px; font-size: 21px; }
+.box { margin-top: 12px; padding: 14px 16px; border-radius: var(--r-m); background: var(--chip); font-size: 15px; }
+.box b { font-weight: 600; }
+.checked { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+/* ---- dicas ---- */
+.tips { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.tips li { padding: 14px 16px 14px 44px; border-radius: var(--r-m); background: var(--surface); border: 1px solid var(--line); position: relative; }
+.tips li::before { content: ""; position: absolute; left: 16px; top: 18px; width: 14px; height: 14px; background: var(--gold); -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat; }
+
+/* ---- casa / quarto ---- */
+.acc { margin-top: 16px; border-top: 1px solid var(--line); }
+.acc details { border-bottom: 1px solid var(--line); }
+.acc summary { list-style: none; display: grid; grid-template-columns: 36px 1fr 20px; gap: 12px; align-items: center; padding: 14px 0; cursor: pointer; font-weight: 600; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary .i { width: 36px; height: 36px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; color: var(--brand); }
+.acc summary .chev { transition: rotate .2s; color: var(--muted); }
+.acc details[open] .chev { rotate: 180deg; }
+.acc .body { padding: 0 0 16px 48px; color: var(--muted); }
+.acc .body ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+/* ---- antes de sair ---- */
+.big-time { margin-top: 14px; font-family: var(--display); font-size: 44px; line-height: 1; }
+.check { list-style: none; margin: 16px 0 0; padding: 0; }
+.check li { border-top: 1px solid var(--line); }
+.check label { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; padding: 13px 0; cursor: pointer; }
+.check input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 7px; border: 2px solid var(--line); display: grid; place-items: center; cursor: pointer; background: var(--surface); }
+.check input:checked { background: var(--brand); border-color: var(--brand); }
+.check input:checked::after { content: ""; width: 12px; height: 7px; border: 2.5px solid var(--brand-ink); border-top: 0; border-right: 0; rotate: -45deg; translate: 0 -1px; }
+.check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.social { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.social .btn { flex-direction: column; gap: 4px; min-height: 64px; font-size: 13px; font-weight: 500; }
+.social .btn .ico { width: 22px; height: 22px; color: var(--brand); }
+.acts { margin-top: 10px; display: grid; gap: 8px; }
+
+/* ---- rodapé ---- */
+.foot { margin-top: 40px; padding: 26px 20px 40px; background: var(--chip); color: var(--muted); font-size: 13px; }
+.foot details { margin-top: 10px; }
+.foot summary { cursor: pointer; color: var(--ink); }
+.foot ul { padding-left: 18px; margin: 8px 0 0; }
+.foot a { color: var(--ink); }
+
+/* ---- folha (ponto do mapa, idioma) e aviso ---- */
+.scrim { position: fixed; inset: 0; z-index: 70; background: rgba(5, 8, 16, .5); display: flex; align-items: flex-end; justify-content: center; animation: fade .2s both; }
+.sheet { width: 100%; max-width: 480px; max-height: 88svh; overflow: auto; background: var(--surface); border-radius: var(--r-l) var(--r-l) 0 0; padding: 0 0 max(20px, env(safe-area-inset-bottom)); animation: up .28s cubic-bezier(.2, .8, .2, 1) both; box-shadow: 0 -10px 40px rgba(0,0,0,.3); }
+.sheet .ph { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-l) var(--r-l) 0 0; }
+.sheet .ph img { width: 100%; height: 100%; object-fit: cover; }
+.sheet .in { padding: 18px 20px 0; }
+.sheet h3 { font-size: 26px; display: flex; gap: 12px; align-items: center; }
+.sheet h3 .pin { position: static; translate: none; }
+.sheet p { margin-top: 10px; color: var(--muted); }
+.sheet .acts { grid-template-columns: 1fr 1fr; margin-top: 18px; }
+.sheet .x { position: absolute; right: 12px; top: 12px; }
+.sheet-wrap { position: relative; }
+.langs { list-style: none; margin: 0; padding: 8px 12px 4px; }
+.langs button { width: 100%; text-align: left; min-height: 52px; padding: 0 14px; border-radius: var(--r-s); border: 0; background: none; cursor: pointer; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
+.langs button[aria-pressed="true"] { background: var(--chip); font-weight: 600; }
+.toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 90; width: max-content; max-width: min(92vw, 440px); padding: 12px 16px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.3); animation: up .25s both; }
+@keyframes up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<script>window.__GUIAS={"lisboa":{"slug":"hotel-sete-luas","tema":"lisboa","nome":"Hotel Sete Luas","unidade":{"pt":"Quarto 204","en":"Room 204","es":"Habitación 204","fr":"Chambre 204","de":"Zimmer 204"},"cidade":"Lisboa","boasVindas":{"pt":"Bem-vindo à Baixa. O hotel fica numa rua pombalina, reconstruída depois do terramoto de 1755. Aqui está o que costuma fazer falta.","en":"Welcome to the Baixa. The hotel sits on a Pombaline street, rebuilt after the 1755 earthquake. Here is what guests usually need.","es":"Bienvenido a la Baixa. El hotel está en una calle pombalina, reconstruida tras el terremoto de 1755. Aquí tiene lo que suele hacer falta.","fr":"Bienvenue dans la Baixa. L'hôtel se trouve dans une rue pombaline, reconstruite après le séisme de 1755. Voici ce dont on a souvent besoin.","de":"Willkommen in der Baixa. Das Hotel liegt in einer pombalinischen Straße, wiederaufgebaut nach dem Erdbeben von 1755. Hier finden Sie das Wichtigste."},"morada":{"texto":"Rua dos Fanqueiros, 1100-231 Lisboa","lat":38.711,"lon":-9.13598},"rececao":{"papel":{"pt":"Receção","en":"Reception","es":"Recepción","fr":"Réception","de":"Rezeption"},"horario":{"pt":"24 horas. Do telefone do quarto, marque 9.","en":"24 hours. From the room phone, dial 9.","es":"24 horas. Desde el teléfono de la habitación, marque 9.","fr":"24 h/24. Depuis le téléphone de la chambre, composez le 9.","de":"Rund um die Uhr. Vom Zimmertelefon wählen Sie die 9."}},"wifi":{"rede":"SeteLuas-Hospedes","senha":"LuaCheia1755"},"entrada":{"hora":"15:00","nota":{"pt":"Chegou mais cedo? Deixamos as malas na receção.","en":"Arrived early? We'll keep your bags at reception.","es":"¿Ha llegado antes? Guardamos las maletas en recepción.","fr":"Arrivé en avance ? Nous gardons vos bagages à la réception.","de":"Früher angekommen? Wir bewahren Ihr Gepäck an der Rezeption auf."}},"saida":{"hora":"12:00"},"horarios":[{"titulo":{"pt":"Pequeno-almoço","en":"Breakfast","es":"Desayuno","fr":"Petit-déjeuner","de":"Frühstück"},"valor":"7:00–10:30","onde":{"pt":"Piso 0, sala Quarto Crescente","en":"Ground floor, Quarto Crescente room","es":"Planta 0, sala Quarto Crescente","fr":"Rez-de-chaussée, salle Quarto Crescente","de":"Erdgeschoss, Saal Quarto Crescente"}},{"titulo":{"pt":"Terraço Lua Nova","en":"Lua Nova rooftop","es":"Terraza Lua Nova","fr":"Terrasse Lua Nova","de":"Dachterrasse Lua Nova"},"valor":"17:00–24:00","onde":{"pt":"Piso 6, com vista para o Castelo","en":"6th floor, overlooking the Castle","es":"Planta 6, con vistas al Castillo","fr":"6e étage, vue sur le château","de":"6. Stock, mit Blick auf die Burg"}}],"media":[{"tipo":"video","src":"quarto.mp4","poster":"quarto-poster.jpg","alt":{"pt":"O quarto, com cama de casal e candeeiros quentes","en":"The room, with a double bed and warm lamps","es":"La habitación, con cama de matrimonio y lámparas cálidas","fr":"La chambre, lit double et lampes chaleureuses","de":"Das Zimmer mit Doppelbett und warmen Leuchten"}},{"tipo":"img","src":"room-quarto.webp","alt":{"pt":"Quarto clássico com portadas brancas e poltrona","en":"Classic room with white shutters and armchair","es":"Habitación clásica con contraventanas blancas y sillón","fr":"Chambre classique, volets blancs et fauteuil","de":"Klassisches Zimmer mit weißen Fensterläden und Sessel"}},{"tipo":"video","src":"vista.mp4","poster":"vista-poster.jpg","alt":{"pt":"Vista do terraço sobre os telhados de Alfama e o Tejo","en":"View from the rooftop over Alfama and the Tagus","es":"Vista desde la terraza sobre Alfama y el Tajo","fr":"Vue de la terrasse sur l'Alfama et le Tage","de":"Blick von der Terrasse über die Alfama und den Tejo"}},{"tipo":"img","src":"room-quarto2.webp","alt":{"pt":"Zona de estar do quarto, com mesa e cadeiras","en":"Sitting area with table and chairs","es":"Zona de estar con mesa y sillas","fr":"Coin salon avec table et chaises","de":"Sitzecke mit Tisch und Stühlen"}},{"tipo":"img","src":"room-banho.webp","alt":{"pt":"Casa de banho em mármore com espelho clássico","en":"Marble bathroom with a classic mirror","es":"Baño de mármol con espejo clásico","fr":"Salle de bains en marbre, miroir classique","de":"Marmorbad mit klassischem Spiegel"}},{"tipo":"img","src":"room-pequeno-almoco.webp","alt":{"pt":"Pequeno-almoço com croissants e café","en":"Breakfast with croissants and coffee","es":"Desayuno con cruasanes y café","fr":"Petit-déjeuner, croissants et café","de":"Frühstück mit Croissants und Kaffee"}},{"tipo":"img","src":"room-terraco.webp","alt":{"pt":"O terraço à noite","en":"The rooftop at night","es":"La terraza de noche","fr":"La terrasse la nuit","de":"Die Dachterrasse bei Nacht"}}],"pontos":[{"id":"comercio","nome":"Praça do Comércio","min":6,"m":470,"texto":{"pt":"A grande praça aberta ao Tejo, reconstruída depois de 1755. Suba ao Arco da Rua Augusta para ver a Baixa de cima.","en":"The great square open to the Tagus, rebuilt after 1755. Climb the Rua Augusta Arch to see the Baixa from above.","es":"La gran plaza abierta al Tajo, reconstruida tras 1755. Suba al Arco de la Rua Augusta para ver la Baixa desde arriba.","fr":"La grande place ouverte sur le Tage, reconstruite après 1755. Montez à l'arc de la rue Augusta pour voir la Baixa d'en haut.","de":"Der große Platz am Tejo, nach 1755 neu errichtet. Steigen Sie auf den Triumphbogen der Rua Augusta und sehen Sie die Baixa von oben."},"lat":38.70775,"lon":-9.1365},{"id":"rossio","nome":"Rossio","min":7,"m":563,"texto":{"pt":"A Praça D. Pedro IV, com a calçada em ondas e duas fontes. Ao fundo, o Teatro Nacional D. Maria II.","en":"Praça D. Pedro IV, with its wave-patterned paving and two fountains. At the far end, the D. Maria II National Theatre.","es":"La Praça D. Pedro IV, con el empedrado en ondas y dos fuentes. Al fondo, el Teatro Nacional D. Maria II.","fr":"La place D. Pedro IV, son pavage en vagues et ses deux fontaines. Au fond, le Théâtre national D. Maria II.","de":"Die Praça D. Pedro IV mit Wellenpflaster und zwei Brunnen. Dahinter das Nationaltheater D. Maria II."},"lat":38.71377,"lon":-9.139341},{"id":"santa-justa","nome":"Elevador de Santa Justa","min":6,"m":450,"texto":{"pt":"Elevador de ferro de 1902 que liga a Baixa ao Carmo. Costuma ter fila; a pé chega-se ao topo pelas ruas do Chiado.","en":"An iron lift from 1902 linking the Baixa to Carmo. There is often a queue; you can reach the top on foot through Chiado.","es":"Ascensor de hierro de 1902 que une la Baixa con el Carmo. Suele haber cola; a pie se llega arriba por las calles del Chiado.","fr":"Ascenseur en fer de 1902 entre la Baixa et le Carmo. Il y a souvent la queue ; on rejoint le haut à pied par le Chiado.","de":"Eiserner Aufzug von 1902 zwischen Baixa und Carmo. Oft mit Warteschlange; zu Fuß gelangen Sie über den Chiado nach oben."},"lat":38.712117,"lon":-9.139375},{"id":"carmo","nome":"Convento do Carmo","min":8,"m":601,"sobe":true,"texto":{"pt":"Ruínas góticas de um convento que ficou sem telhado no terramoto de 1755. Hoje é museu arqueológico.","en":"Gothic ruins of a convent that lost its roof in the 1755 earthquake. Today it is an archaeological museum.","es":"Ruinas góticas de un convento que perdió el tejado en el terremoto de 1755. Hoy es museo arqueológico.","fr":"Ruines gothiques d'un couvent qui a perdu son toit lors du séisme de 1755. C'est aujourd'hui un musée archéologique.","de":"Gotische Ruinen eines Klosters, das 1755 beim Erdbeben sein Dach verlor. Heute ein archäologisches Museum."},"lat":38.712422,"lon":-9.140356},{"id":"chiado","nome":"Chiado","min":8,"m":607,"sobe":true,"texto":{"pt":"Livrarias, cafés históricos e o elétrico 28 a passar. A Bertrand, aberta em 1732, é a livraria mais antiga do mundo ainda em funcionamento.","en":"Bookshops, historic cafés and tram 28 rattling past. Bertrand, open since 1732, is the world's oldest operating bookshop.","es":"Librerías, cafés históricos y el tranvía 28 pasando. La Bertrand, abierta en 1732, es la librería más antigua del mundo en funcionamiento.","fr":"Librairies, cafés historiques et le tram 28 qui passe. Bertrand, ouverte en 1732, est la plus ancienne librairie au monde encore en activité.","de":"Buchhandlungen, historische Cafés und die vorbeifahrende Straßenbahn 28. Die Bertrand, seit 1732 geöffnet, ist die älteste noch betriebene Buchhandlung der Welt."},"lat":38.710511,"lon":-9.142157},{"id":"s-pedro","nome":"Miradouro de São Pedro de Alcântara","min":16,"m":1222,"sobe":true,"texto":{"pt":"Jardim-miradouro no Bairro Alto, de frente para o Castelo. Poupe a subida com o Elevador da Glória, nos Restauradores.","en":"A garden viewpoint in Bairro Alto, facing the Castle. Skip the climb with the Glória funicular from Restauradores.","es":"Jardín mirador en el Bairro Alto, frente al Castillo. Ahórrese la cuesta con el Elevador da Glória, en Restauradores.","fr":"Jardin belvédère du Bairro Alto, face au château. Évitez la montée avec le funiculaire de Glória, à Restauradores.","de":"Aussichtsgarten im Bairro Alto mit Blick auf die Burg. Sparen Sie sich den Aufstieg mit der Standseilbahn Glória ab Restauradores."},"lat":38.715458,"lon":-9.144037},{"id":"castelo","nome":"Castelo de São Jorge","min":9,"m":712,"sobe":true,"texto":{"pt":"Castelo no alto da colina, com a vista mais larga sobre Lisboa e o Tejo. É sempre a subir: conte com 15 minutos.","en":"A castle on the hilltop, with the widest view over Lisbon and the Tagus. It's uphill all the way: allow 15 minutes.","es":"Castillo en lo alto de la colina, con la vista más amplia de Lisboa y el Tajo. Es todo cuesta arriba: cuente 15 minutos.","fr":"Château au sommet de la colline, avec la plus large vue sur Lisbonne et le Tage. Ça monte tout du long : comptez 15 minutes.","de":"Burg auf dem Hügel mit dem weitesten Blick über Lissabon und den Tejo. Es geht nur bergauf: rechnen Sie mit 15 Minuten."},"lat":38.713928,"lon":-9.133495},{"id":"se","nome":"Sé de Lisboa","min":6,"m":430,"texto":{"pt":"A catedral mais antiga da cidade, começada no século XII. O elétrico 28 passa mesmo à porta.","en":"The city's oldest cathedral, begun in the 12th century. Tram 28 passes right by the door.","es":"La catedral más antigua de la ciudad, iniciada en el siglo XII. El tranvía 28 pasa justo por la puerta.","fr":"La plus ancienne cathédrale de la ville, commencée au XIIe siècle. Le tram 28 passe juste devant.","de":"Die älteste Kathedrale der Stadt, im 12. Jahrhundert begonnen. Die Straßenbahn 28 fährt direkt vor der Tür vorbei."},"lat":38.709819,"lon":-9.132586},{"id":"santa-luzia","nome":"Miradouro de Santa Luzia","min":9,"m":732,"sobe":true,"texto":{"pt":"Azulejos, buganvílias e a vista sobre os telhados de Alfama até ao rio.","en":"Azulejos, bougainvillea and a view over the rooftops of Alfama down to the river.","es":"Azulejos, buganvillas y la vista sobre los tejados de Alfama hasta el río.","fr":"Azulejos, bougainvilliers et vue sur les toits de l'Alfama jusqu'au fleuve.","de":"Azulejos, Bougainvillea und der Blick über die Dächer der Alfama bis zum Fluss."},"lat":38.711738,"lon":-9.13013},{"id":"ribeira","nome":"Cais do Sodré","min":16,"m":1213,"texto":{"pt":"O Mercado da Ribeira (Time Out Market) para comer de tudo e, à noite, a Rua Cor-de-Rosa.","en":"Mercado da Ribeira (Time Out Market) for every kind of food, and Pink Street at night.","es":"El Mercado da Ribeira (Time Out Market) para comer de todo y, de noche, la Calle Rosa.","fr":"Le Mercado da Ribeira (Time Out Market) pour manger de tout et, le soir, la rue rose.","de":"Der Mercado da Ribeira (Time Out Market) mit Essen aller Art und abends die Pink Street."},"lat":38.707061,"lon":-9.145693}],"transportes":{"metro":{"estacao":"Baixa-Chiado","min":4,"linhas":[{"ref":"Azul","cor":"#4E84C4","texto":"#FFFFFF"},{"ref":"Verde","cor":"#00AAA6","texto":"#FFFFFF"}],"texto":{"pt":"Duas linhas na mesma estação. Rossio (linha Verde) fica a 7 minutos e Terreiro do Paço (linha Azul) a 6.","en":"Two lines at one station. Rossio (Green line) is 7 minutes away and Terreiro do Paço (Blue line) 6.","es":"Dos líneas en la misma estación. Rossio (línea Verde) está a 7 minutos y Terreiro do Paço (línea Azul) a 6.","fr":"Deux lignes dans la même station. Rossio (ligne Verte) est à 7 minutes et Terreiro do Paço (ligne Bleue) à 6.","de":"Zwei Linien an einer Station. Rossio (Grüne Linie) ist 7 Minuten entfernt, Terreiro do Paço (Blaue Linie) 6."}},"aeroporto":{"titulo":{"pt":"Do aeroporto ao hotel, em cerca de 35 minutos","en":"Airport to the hotel in about 35 minutes","es":"Del aeropuerto al hotel en unos 35 minutos","fr":"De l'aéroport à l'hôtel en 35 minutes environ","de":"Vom Flughafen zum Hotel in etwa 35 Minuten"},"passos":[{"linhas":[{"ref":"Vermelha","cor":"#DF096F","texto":"#FFFFFF"}],"texto":{"pt":"Apanhe a linha Vermelha na estação Aeroporto até à Alameda.","en":"Take the Red line from Aeroporto station to Alameda.","es":"Tome la línea Roja en la estación Aeroporto hasta Alameda.","fr":"Prenez la ligne Rouge à la station Aeroporto jusqu'à Alameda.","de":"Nehmen Sie die Rote Linie ab Station Aeroporto bis Alameda."}},{"linhas":[{"ref":"Verde","cor":"#00AAA6","texto":"#FFFFFF"}],"texto":{"pt":"Na Alameda, mude para a linha Verde, sentido Cais do Sodré. Saia na Baixa-Chiado.","en":"At Alameda, change to the Green line towards Cais do Sodré. Get off at Baixa-Chiado.","es":"En Alameda, cambie a la línea Verde, dirección Cais do Sodré. Baje en Baixa-Chiado.","fr":"À Alameda, prenez la ligne Verte direction Cais do Sodré. Descendez à Baixa-Chiado.","de":"In Alameda in die Grüne Linie Richtung Cais do Sodré umsteigen. In Baixa-Chiado aussteigen."}},{"linhas":[],"texto":{"pt":"Saia para a Rua do Crucifixo e siga 4 minutos a pé até ao hotel.","en":"Exit to Rua do Crucifixo and walk 4 minutes to the hotel.","es":"Salga a la Rua do Crucifixo y camine 4 minutos hasta el hotel.","fr":"Sortez rue do Crucifixo et marchez 4 minutes jusqu'à l'hôtel.","de":"Nehmen Sie den Ausgang Rua do Crucifixo und gehen Sie 4 Minuten zum Hotel."}}],"bilhete":{"pt":"Compre o cartão Navegante ocasional (0,50 €) nas máquinas e carregue-o com uma viagem ou com saldo zapping. Com uma só viagem pode mudar de linha.","en":"Buy a Navegante ocasional card (€0.50) at the machines and load a single trip or zapping credit. One trip lets you change lines.","es":"Compre la tarjeta Navegante ocasional (0,50 €) en las máquinas y cárguela con un viaje o saldo zapping. Con un solo viaje puede cambiar de línea.","fr":"Achetez la carte Navegante ocasional (0,50 €) aux automates et chargez un trajet ou du crédit zapping. Un seul trajet permet de changer de ligne.","de":"Kaufen Sie die Karte Navegante ocasional (0,50 €) am Automaten und laden Sie eine Fahrt oder Zapping-Guthaben. Mit einer Fahrt dürfen Sie umsteigen."},"alternativa":{"pt":"De táxi ou TVDE (Uber, Bolt) são 20 a 30 minutos. O Aerobus deixou de circular.","en":"By taxi or ride-hailing (Uber, Bolt) it takes 20 to 30 minutes. The Aerobus no longer runs.","es":"En taxi o VTC (Uber, Bolt) son de 20 a 30 minutos. El Aerobus ya no circula.","fr":"En taxi ou VTC (Uber, Bolt), comptez 20 à 30 minutes. L'Aerobus ne circule plus.","de":"Mit Taxi oder Fahrdienst (Uber, Bolt) 20 bis 30 Minuten. Der Aerobus fährt nicht mehr."}},"grupos":[{"titulo":{"pt":"Elétricos e elevadores","en":"Trams and lifts","es":"Tranvías y ascensores","fr":"Tramways et ascenseurs","de":"Straßenbahnen und Aufzüge"},"itens":[{"tipo":"tram","nome":"Elétrico 28E","linhas":[{"ref":"28E","cor":"#FF7E00","texto":"#1A1A1A"}],"paragem":"Rua da Conceição","min":2,"lat":38.709923,"lon":-9.135949,"texto":{"pt":"Sobe por Alfama e pela Graça e desce até ao Chiado. Neste momento circula entre Martim Moniz e a Praça Luís de Camões.","en":"Climbs through Alfama and Graça and runs down to Chiado. It currently runs between Martim Moniz and Praça Luís de Camões.","es":"Sube por Alfama y Graça y baja hasta el Chiado. Ahora circula entre Martim Moniz y la Praça Luís de Camões.","fr":"Monte par l'Alfama et la Graça puis redescend au Chiado. Il circule actuellement entre Martim Moniz et la place Luís de Camões.","de":"Fährt durch Alfama und Graça hinauf und hinunter zum Chiado. Derzeit zwischen Martim Moniz und Praça Luís de Camões."}},{"tipo":"tram","nome":"Elétrico 12E","linhas":[{"ref":"12E","cor":"#FF7F00","texto":"#1A1A1A"}],"paragem":"Rua da Conceição","min":2,"lat":38.709923,"lon":-9.135949,"texto":{"pt":"Volta curta pela Sé e por Santa Luzia. Costuma ter menos fila do que o 28.","en":"A short loop past the Cathedral and Santa Luzia. Usually less crowded than the 28.","es":"Vuelta corta por la Sé y Santa Luzia. Suele tener menos cola que el 28.","fr":"Petite boucle par la cathédrale et Santa Luzia. Souvent moins bondé que le 28.","de":"Kurze Runde an Kathedrale und Santa Luzia vorbei. Meist weniger voll als die 28."}},{"tipo":"tram","nome":"Elétrico 15E","linhas":[{"ref":"15E","cor":"#FF0077","texto":"#FFFFFF"}],"paragem":"Praça da Figueira","min":4,"lat":38.713099,"lon":-9.137735,"texto":{"pt":"Para Belém, junto ao rio. O percurso já teve alterações por obras: confirme na paragem.","en":"To Belém, along the river. The route has changed for works before: check at the stop.","es":"A Belém, junto al río. El recorrido ha cambiado por obras: compruebe en la parada.","fr":"Vers Belém, le long du fleuve. Le trajet a déjà été modifié pour travaux : vérifiez à l'arrêt.","de":"Nach Belém am Fluss entlang. Die Strecke wurde wegen Bauarbeiten schon geändert: Prüfen Sie es an der Haltestelle."}},{"tipo":"funicular","nome":"Elevador da Glória","linhas":[],"paragem":"Restauradores","min":11,"lat":38.71541,"lon":-9.14244,"texto":{"pt":"Sobe dos Restauradores ao Bairro Alto e ao miradouro de São Pedro de Alcântara.","en":"Climbs from Restauradores to Bairro Alto and the São Pedro de Alcântara viewpoint.","es":"Sube de Restauradores al Bairro Alto y al mirador de São Pedro de Alcântara.","fr":"Monte de Restauradores au Bairro Alto et au belvédère de São Pedro de Alcântara.","de":"Fährt von Restauradores hinauf ins Bairro Alto und zum Aussichtspunkt São Pedro de Alcântara."}}]},{"titulo":{"pt":"Comboios e barcos","en":"Trains and ferries","es":"Trenes y barcos","fr":"Trains et bateaux","de":"Züge und Fähren"},"itens":[{"tipo":"train","nome":"Estação do Rossio","linhas":[],"paragem":"Rossio","min":11,"lat":38.714591,"lon":-9.141841,"texto":{"pt":"Comboios para Sintra, a cerca de 40 minutos.","en":"Trains to Sintra, about 40 minutes away.","es":"Trenes a Sintra, a unos 40 minutos.","fr":"Trains pour Sintra, à environ 40 minutes.","de":"Züge nach Sintra, etwa 40 Minuten."}},{"tipo":"train","nome":"Cais do Sodré","linhas":[],"paragem":"Cais do Sodré","min":16,"lat":38.705979,"lon":-9.145737,"texto":{"pt":"Comboios ao longo da costa para Belém, Oeiras e Cascais. Do lado do rio saem os barcos para Cacilhas.","en":"Coastal trains to Belém, Oeiras and Cascais. Ferries to Cacilhas leave from the riverside.","es":"Trenes por la costa a Belém, Oeiras y Cascais. Del lado del río salen los barcos a Cacilhas.","fr":"Trains côtiers vers Belém, Oeiras et Cascais. Les bateaux pour Cacilhas partent côté fleuve.","de":"Küstenzüge nach Belém, Oeiras und Cascais. Fähren nach Cacilhas legen auf der Flussseite ab."}},{"tipo":"train","nome":"Santa Apolónia","linhas":[],"paragem":"Santa Apolónia","min":22,"lat":38.71463,"lon":-9.122042,"texto":{"pt":"Comboios para o Porto e o resto do país (Alfa Pendular e Intercidades). Também se chega pela linha Azul do metro.","en":"Trains to Porto and the rest of the country (Alfa Pendular and Intercidades). Also on the Blue metro line.","es":"Trenes a Oporto y al resto del país (Alfa Pendular e Intercidades). También se llega por la línea Azul del metro.","fr":"Trains pour Porto et le reste du pays (Alfa Pendular et Intercidades). Accessible aussi par la ligne Bleue du métro.","de":"Züge nach Porto und ins übrige Land (Alfa Pendular und Intercidades). Auch mit der Blauen Metrolinie erreichbar."}}]}],"taxi":{"pt":"Táxi ou TVDE (Uber, Bolt): a receção chama um carro para a porta do hotel.","en":"Taxi or ride-hailing (Uber, Bolt): reception can call a car to the hotel door.","es":"Taxi o VTC (Uber, Bolt): recepción le pide un coche a la puerta del hotel.","fr":"Taxi ou VTC (Uber, Bolt) : la réception appelle une voiture devant l'hôtel.","de":"Taxi oder Fahrdienst (Uber, Bolt): Die Rezeption bestellt Ihnen einen Wagen vor die Tür."},"verificado":{"pt":"Informação verificada em novembro de 2026. Percursos e horários mudam: confirme em metrolisboa.pt, carris.pt e cp.pt.","en":"Checked in November 2026. Routes and timetables change: confirm at metrolisboa.pt, carris.pt and cp.pt.","es":"Información comprobada en noviembre de 2026. Recorridos y horarios cambian: confirme en metrolisboa.pt, carris.pt y cp.pt.","fr":"Informations vérifiées en novembre 2026. Trajets et horaires changent : vérifiez sur metrolisboa.pt, carris.pt et cp.pt.","de":"Stand November 2026. Linien und Fahrpläne ändern sich: prüfen Sie metrolisboa.pt, carris.pt und cp.pt."}},"volta":[{"icone":"carrinho","titulo":{"pt":"Supermercado","en":"Supermarket","es":"Supermercado","fr":"Supermarché","de":"Supermarkt"},"nome":"Pingo Doce","min":3,"lat":38.712146,"lon":-9.135112},{"icone":"farmacia","titulo":{"pt":"Farmácia","en":"Pharmacy","es":"Farmacia","fr":"Pharmacie","de":"Apotheke"},"nome":"Farmácia Normal","min":3,"lat":38.712261,"lon":-9.137337},{"icone":"multibanco","titulo":{"pt":"Multibanco","en":"Cash machine","es":"Cajero","fr":"Distributeur","de":"Geldautomat"},"nome":{"pt":"Na receção indicamos o mais perto","en":"Ask reception for the nearest one","es":"En recepción le indicamos el más cercano","fr":"La réception vous indique le plus proche","de":"Die Rezeption nennt Ihnen den nächsten"},"min":null},{"icone":"lavandaria","titulo":{"pt":"Lavandaria","en":"Launderette","es":"Lavandería","fr":"Laverie","de":"Waschsalon"},"nome":"Lavàmil","min":3,"lat":38.712511,"lon":-9.136234},{"icone":"info","titulo":{"pt":"Turismo","en":"Tourist office","es":"Turismo","fr":"Office de tourisme","de":"Touristinfo"},"nome":"Ask me Lisboa","min":6,"lat":38.707725,"lon":-9.137777}],"sugestoes":{"titulo":{"pt":"O que a receção recomenda","en":"Tips from reception","es":"Lo que recomienda recepción","fr":"Les conseils de la réception","de":"Tipps der Rezeption"},"itens":[{"pt":"Apanhar o 28E cedo, antes das 9h, quando ainda há lugar sentado.","en":"Catch the 28E early, before 9 am, while there are still seats.","es":"Tomar el 28E temprano, antes de las 9, cuando aún hay asiento.","fr":"Prendre le 28E tôt, avant 9 h, quand il reste des places assises.","de":"Die 28E früh nehmen, vor 9 Uhr, solange es noch Sitzplätze gibt."},{"pt":"Ouvir fado numa casa pequena de Alfama, ao fim do jantar.","en":"Hear fado in a small Alfama house after dinner.","es":"Escuchar fado en una casa pequeña de Alfama después de cenar.","fr":"Écouter du fado dans une petite maison de l'Alfama après le dîner.","de":"Nach dem Abendessen Fado in einem kleinen Lokal der Alfama hören."},{"pt":"Atravessar o rio de barco até Cacilhas para ver Lisboa do outro lado.","en":"Take the ferry across to Cacilhas to see Lisbon from the other side.","es":"Cruzar el río en barco hasta Cacilhas para ver Lisboa desde la otra orilla.","fr":"Traverser le fleuve en bateau jusqu'à Cacilhas pour voir Lisbonne de l'autre rive.","de":"Mit der Fähre nach Cacilhas übersetzen und Lissabon vom anderen Ufer sehen."}]},"casa":{"titulo":{"pt":"No quarto","en":"In your room","es":"En la habitación","fr":"Dans la chambre","de":"Im Zimmer"},"itens":[{"icone":"clima","titulo":{"pt":"Ar condicionado","en":"Air conditioning","es":"Aire acondicionado","fr":"Climatisation","de":"Klimaanlage"},"texto":{"pt":"O painel está junto à porta. Desliga-se sozinho quando abre a janela.","en":"The control panel is by the door. It switches off when you open the window.","es":"El panel está junto a la puerta. Se apaga solo al abrir la ventana.","fr":"Le panneau est près de la porte. Il s'éteint quand vous ouvrez la fenêtre.","de":"Das Bedienfeld ist an der Tür. Beim Öffnen des Fensters schaltet sie sich ab."}},{"icone":"cofre","titulo":{"pt":"Cofre","en":"Safe","es":"Caja fuerte","fr":"Coffre-fort","de":"Safe"},"texto":{"pt":"Dentro do roupeiro. Escolha um código de 4 dígitos e carregue em fechar.","en":"Inside the wardrobe. Choose a 4-digit code and press lock.","es":"Dentro del armario. Elija un código de 4 cifras y pulse cerrar.","fr":"Dans l'armoire. Choisissez un code à 4 chiffres et appuyez sur fermer.","de":"Im Kleiderschrank. Wählen Sie einen 4-stelligen Code und drücken Sie auf Schließen."}},{"icone":"cafe","titulo":{"pt":"Chá, café e minibar","en":"Tea, coffee and minibar","es":"Té, café y minibar","fr":"Thé, café et minibar","de":"Tee, Kaffee und Minibar"},"texto":{"pt":"A chaleira, o chá e o café são de cortesia. O minibar tem a tabela de preços na porta.","en":"The kettle, tea and coffee are complimentary. Minibar prices are on the door.","es":"El hervidor, el té y el café son de cortesía. Los precios del minibar están en la puerta.","fr":"Bouilloire, thé et café sont offerts. Les prix du minibar sont sur la porte.","de":"Wasserkocher, Tee und Kaffee sind kostenlos. Die Minibar-Preise stehen an der Tür."}},{"icone":"tv","titulo":{"pt":"Televisão","en":"Television","es":"Televisión","fr":"Télévision","de":"Fernseher"},"texto":{"pt":"Canais internacionais e espelhamento do telemóvel pela rede Wi-Fi do quarto.","en":"International channels and phone screen mirroring over the room's Wi-Fi.","es":"Canales internacionales y duplicado de pantalla del móvil por el Wi-Fi de la habitación.","fr":"Chaînes internationales et recopie d'écran du téléphone via le Wi-Fi de la chambre.","de":"Internationale Sender und Bildschirmspiegelung vom Handy über das Zimmer-WLAN."}},{"icone":"regras","titulo":{"pt":"Para todos dormirem bem","en":"So everyone sleeps well","es":"Para que todos duerman bien","fr":"Pour le sommeil de tous","de":"Damit alle gut schlafen"},"lista":[{"pt":"Silêncio nos corredores das 23h às 7h.","en":"Quiet in the corridors from 11 pm to 7 am.","es":"Silencio en los pasillos de 23 a 7 h.","fr":"Silence dans les couloirs de 23 h à 7 h.","de":"Ruhe auf den Fluren von 23 bis 7 Uhr."},{"pt":"Não é permitido fumar no quarto nem na varanda.","en":"No smoking in the room or on the balcony.","es":"No se permite fumar en la habitación ni en el balcón.","fr":"Interdiction de fumer dans la chambre et sur le balcon.","de":"Rauchen ist im Zimmer und auf dem Balkon nicht erlaubt."},{"pt":"Pendure o cartão da porta para não ser incomodado.","en":"Hang the door card if you don't want to be disturbed.","es":"Cuelgue la tarjeta de la puerta para que no le molesten.","fr":"Accrochez la carte à la porte pour ne pas être dérangé.","de":"Hängen Sie das Türschild aus, wenn Sie nicht gestört werden möchten."}]}]},"servicos":[{"icone":"mala","titulo":{"pt":"Bagagem","en":"Luggage","es":"Equipaje","fr":"Bagages","de":"Gepäck"},"texto":{"pt":"Guardamos as malas na receção antes da entrada e depois da saída, sem custo.","en":"We keep your bags at reception before check-in and after check-out, free of charge.","es":"Guardamos las maletas en recepción antes de la entrada y después de la salida, sin coste.","fr":"Nous gardons vos bagages à la réception avant l'arrivée et après le départ, gratuitement.","de":"Wir bewahren Ihr Gepäck vor dem Check-in und nach dem Check-out kostenlos an der Rezeption auf."}},{"icone":"relogio","titulo":{"pt":"Sair mais tarde","en":"Late check-out","es":"Salida más tarde","fr":"Départ tardif","de":"Späte Abreise"},"texto":{"pt":"Até às 14h, conforme a ocupação do dia.","en":"Until 2 pm, depending on occupancy that day.","es":"Hasta las 14 h, según la ocupación del día.","fr":"Jusqu'à 14 h, selon l'occupation du jour.","de":"Bis 14 Uhr, je nach Auslastung an dem Tag."},"pedido":{"pt":"Olá, sou do quarto 204. Posso sair mais tarde no dia da saída?","en":"Hello, this is room 204. Could I check out later on my departure day?","es":"Hola, soy de la habitación 204. ¿Puedo salir más tarde el día de la salida?","fr":"Bonjour, chambre 204. Puis-je partir plus tard le jour du départ ?","de":"Hallo, hier Zimmer 204. Kann ich am Abreisetag später auschecken?"}},{"icone":"carro","titulo":{"pt":"Transfer para o aeroporto","en":"Airport transfer","es":"Traslado al aeropuerto","fr":"Transfert aéroport","de":"Flughafentransfer"},"texto":{"pt":"Peça na receção com 24 horas de antecedência.","en":"Ask reception 24 hours ahead.","es":"Pídalo en recepción con 24 horas de antelación.","fr":"Demandez à la réception 24 heures à l'avance.","de":"Bitte 24 Stunden vorher an der Rezeption buchen."}},{"icone":"lavandaria","titulo":{"pt":"Lavandaria","en":"Laundry","es":"Lavandería","fr":"Blanchisserie","de":"Wäscheservice"},"texto":{"pt":"Entregue o saco até às 10h e recebe a roupa no mesmo dia, às 18h.","en":"Hand in the bag by 10 am and get your clothes back the same day at 6 pm.","es":"Entregue la bolsa antes de las 10 h y recibe la ropa el mismo día a las 18 h.","fr":"Déposez le sac avant 10 h et récupérez votre linge le jour même à 18 h.","de":"Wäschebeutel bis 10 Uhr abgeben, die Kleidung kommt am selben Tag um 18 Uhr zurück."}}],"ajuda":[{"tipo":"tel","valor":"112","titulo":{"pt":"Emergência","en":"Emergency","es":"Emergencias","fr":"Urgences","de":"Notruf"},"texto":{"pt":"Polícia, bombeiros e ambulância. Gratuito, 24 horas.","en":"Police, fire and ambulance. Free, 24 hours.","es":"Policía, bomberos y ambulancia. Gratuito, 24 horas.","fr":"Police, pompiers et ambulance. Gratuit, 24 h/24.","de":"Polizei, Feuerwehr und Rettungsdienst. Kostenlos, rund um die Uhr."}},{"tipo":"tel","valor":"808 24 24 24","titulo":{"pt":"SNS 24","en":"SNS 24 health line","es":"SNS 24, línea de salud","fr":"SNS 24, ligne santé","de":"SNS 24, Gesundheitstelefon"},"texto":{"pt":"Linha de saúde do Serviço Nacional de Saúde, para dúvidas antes de ir às urgências.","en":"The national health service line, for advice before going to A&E.","es":"Línea del servicio nacional de salud, para consultas antes de ir a urgencias.","fr":"Ligne du service national de santé, pour un conseil avant d'aller aux urgences.","de":"Telefon des staatlichen Gesundheitsdienstes, zur Beratung vor dem Gang in die Notaufnahme."}},{"tipo":"mapa","nome":"Hospital de São José","min":13,"lat":38.718178,"lon":-9.138002,"titulo":{"pt":"Hospital com urgência","en":"Hospital with A&E","es":"Hospital con urgencias","fr":"Hôpital avec urgences","de":"Krankenhaus mit Notaufnahme"},"texto":{"pt":"Hospital de São José, acima do Martim Moniz.","en":"Hospital de São José, above Martim Moniz.","es":"Hospital de São José, por encima de Martim Moniz.","fr":"Hôpital de São José, au-dessus de Martim Moniz.","de":"Hospital de São José, oberhalb von Martim Moniz."}},{"tipo":"link","url":"https://www.farmaciasdeservico.net/","titulo":{"pt":"Farmácia de serviço","en":"Pharmacy on duty","es":"Farmacia de guardia","fr":"Pharmacie de garde","de":"Notdienstapotheke"},"texto":{"pt":"À noite e ao domingo, veja qual está aberta.","en":"At night and on Sundays, see which one is open.","es":"De noche y en domingo, vea cuál está abierta.","fr":"La nuit et le dimanche, voyez laquelle est ouverte.","de":"Nachts und sonntags sehen Sie hier, welche geöffnet hat."}},{"tipo":"mapa","nome":"PSP, Esquadra de Turismo","q":"Terminal de Cruzeiros de Lisboa, Jardim do Tabaco","titulo":{"pt":"Polícia para turistas","en":"Tourist police","es":"Policía turística","fr":"Police touristique","de":"Touristenpolizei"},"texto":{"pt":"No Terminal de Cruzeiros, no Jardim do Tabaco. Para queixas, perdas e furtos.","en":"At the Cruise Terminal, Jardim do Tabaco. For reports, losses and theft.","es":"En la Terminal de Cruceros, Jardim do Tabaco. Para denuncias, pérdidas y robos.","fr":"Au terminal de croisières, Jardim do Tabaco. Pour plaintes, pertes et vols.","de":"Im Kreuzfahrtterminal am Jardim do Tabaco. Für Anzeigen, Verluste und Diebstahl."}},{"tipo":"texto","titulo":{"pt":"Perdeu alguma coisa?","en":"Lost something?","es":"¿Ha perdido algo?","fr":"Vous avez perdu quelque chose ?","de":"Etwas verloren?"},"texto":{"pt":"Os perdidos e achados ficam na receção durante 3 meses.","en":"Lost property is kept at reception for 3 months.","es":"Los objetos perdidos se guardan en recepción durante 3 meses.","fr":"Les objets trouvés sont gardés à la réception pendant 3 mois.","de":"Fundsachen werden 3 Monate an der Rezeption aufbewahrt."}}],"saidaLista":[{"pt":"Devolva o cartão do quarto na receção ou deixe-o na caixa junto à porta.","en":"Return your key card at reception or drop it in the box by the door.","es":"Devuelva la tarjeta en recepción o déjela en el buzón junto a la puerta.","fr":"Rendez la carte à la réception ou déposez-la dans la boîte près de la porte.","de":"Geben Sie die Zimmerkarte an der Rezeption ab oder werfen Sie sie in den Kasten an der Tür."},{"pt":"Confirme o cofre e as gavetas.","en":"Check the safe and the drawers.","es":"Revise la caja fuerte y los cajones.","fr":"Vérifiez le coffre et les tiroirs.","de":"Prüfen Sie Safe und Schubladen."},{"pt":"Carregadores: costumam ficar ao lado da cama.","en":"Chargers: they tend to stay by the bed.","es":"Cargadores: suelen quedarse junto a la cama.","fr":"Chargeurs : ils restent souvent près du lit.","de":"Ladegeräte bleiben gern neben dem Bett liegen."},{"pt":"A fatura chega ao email que deu na reserva.","en":"The invoice goes to the email you gave when booking.","es":"La factura llega al correo que dio en la reserva.","fr":"La facture est envoyée à l'adresse e-mail de la réservation.","de":"Die Rechnung geht an die E-Mail-Adresse Ihrer Buchung."}],"redes":["instagram","facebook","tiktok","google","site","whatsapp"],"base":"media/","creditos":[{"ficheiro":"room-quarto.webp","autor":"Faheem Ahamad","fonte":"https://www.pexels.com/photo/40411934/","licenca":"Pexels"},{"ficheiro":"room-quarto2.webp","autor":"Faheem Ahamad","fonte":"https://www.pexels.com/photo/40411927/","licenca":"Pexels"},{"ficheiro":"room-banho.webp","autor":"Faheem Ahamad","fonte":"https://www.pexels.com/photo/40411928/","licenca":"Pexels"},{"ficheiro":"room-pequeno-almoco.webp","autor":"Jakub Zerdzicki","fonte":"https://www.pexels.com/photo/25781659/","licenca":"Pexels"},{"ficheiro":"room-terraco.webp","autor":"Joel Zar","fonte":"https://www.pexels.com/photo/14471525/","licenca":"Pexels"},{"ficheiro":"poi-comercio.webp","autor":"Piotr Baranowski","fonte":"https://www.pexels.com/photo/27583863/","licenca":"Pexels"},{"ficheiro":"poi-rossio.webp","autor":"Francesco Panetta","fonte":"https://www.pexels.com/photo/2363321/","licenca":"Pexels"},{"ficheiro":"poi-santa-justa.webp","autor":"Vincent Rivaud","fonte":"https://www.pexels.com/photo/28962465/","licenca":"Pexels"},{"ficheiro":"poi-carmo.webp","autor":"wendel moretti","fonte":"https://www.pexels.com/photo/1754877/","licenca":"Pexels"},{"ficheiro":"poi-chiado.webp","autor":"Alexander Ruiz","fonte":"https://www.pexels.com/photo/20197709/","licenca":"Pexels"},{"ficheiro":"poi-s-pedro.webp","autor":"Bob Jenkin","fonte":"https://www.pexels.com/photo/34204863/","licenca":"Pexels"},{"ficheiro":"poi-castelo.webp","autor":"Floris Mulder","fonte":"https://www.pexels.com/photo/37631856/","licenca":"Pexels"},{"ficheiro":"poi-se.webp","autor":"Mariya Kolina","fonte":"https://www.pexels.com/photo/20358698/","licenca":"Pexels"},{"ficheiro":"poi-santa-luzia.webp","autor":"Nataly Yeromenko","fonte":"https://www.pexels.com/photo/19640341/","licenca":"Pexels"},{"ficheiro":"poi-ribeira.webp","autor":"Joan Costa","fonte":"https://www.pexels.com/photo/11717756/","licenca":"Pexels"},{"ficheiro":"quarto.mp4","autor":"Vincent Rivaud","fonte":"https://www.pexels.com/video/37964124/","licenca":"Pexels"},{"ficheiro":"vista.mp4","autor":"Alyona Nagel","fonte":"https://www.pexels.com/video/35742602/","licenca":"Pexels"}],"mapa":{"img":"mapa.webp","img2x":"mapa@2x.webp","pins":{"home":{"x":0.6011,"y":0.49,"bx":0.6011,"by":0.5},"comercio":{"x":0.5737,"y":0.6573,"bx":0.5737,"by":0.6668},"rossio":{"x":0.4241,"y":0.3505,"bx":0.4241,"by":0.3578},"santa-justa":{"x":0.4224,"y":0.4174,"bx":0.4224,"by":0.4427},"carmo":{"x":0.3707,"y":0.4176,"bx":0.3707,"by":0.427},"chiado":{"x":0.2759,"y":0.5183,"bx":0.2759,"by":0.5251},"s-pedro":{"x":0.1769,"y":0.2644,"bx":0.1769,"by":0.2712},"castelo":{"x":0.7319,"y":0.3391,"bx":0.7319,"by":0.3497},"se":{"x":0.7798,"y":0.549,"bx":0.7798,"by":0.5606},"santa-luzia":{"x":0.909,"y":0.4553,"bx":0.909,"by":0.4621},"ribeira":{"x":0.0898,"y":0.6948,"bx":0.0898,"by":0.7021}}}}};window.__DEMO=false;</script>
+<script type="module">// Textos da interface do guia (os conteúdos de cada alojamento estão em alojamentos/<slug>/guia.json).
+const LANGS = [
+  { code: 'pt', label: 'Português' },
+  { code: 'en', label: 'English' },
+  { code: 'es', label: 'Español' },
+  { code: 'fr', label: 'Français' },
+  { code: 'de', label: 'Deutsch' },
+];
+
+const UI = {
+  pt: {
+    demo: 'Exemplo da Zipway com um alojamento fictício.', demoOther: 'Ver o outro exemplo',
+    language: 'Idioma', slide: 'Imagem {n} de {t}', prev: 'Anterior', next: 'Seguinte', pause: 'Pausar vídeo', play: 'Ver vídeo',
+    nav: { essencial: 'Essencial', mapa: 'Mapa', transportes: 'Transportes', volta: 'À volta', casa: 'Casa', quarto: 'Quarto', servicos: 'Serviços', ajuda: 'Ajuda', saida: 'Saída', contactos: 'Contactos' },
+    essentials: 'O essencial', network: 'Rede', password: 'Palavra-passe', copy: 'Copiar', copied: 'Palavra-passe copiada.', copyFail: 'Não foi possível copiar. Mantenha o dedo na palavra-passe para a selecionar.',
+    checkin: 'Entrada', checkout: 'Saída', from: 'a partir das {h}', until: 'até às {h}',
+    message: 'Enviar mensagem', call: 'Ligar', address: 'Morada', openMap: 'Abrir no mapa', emergency: 'Emergência',
+    mapTitle: 'A sua zona', mapHint: 'Toque num número para ver o que é e quanto tempo demora a pé.', you: 'Está aqui', walk: '{n} min a pé', uphill: 'a subir',
+    bigMap: 'Ver mapa grande', close: 'Fechar', gmaps: 'Google Maps', amaps: 'Apple Maps', mapCredit: 'Mapa 3D Zipway. Dados © OpenStreetMap.',
+    transport: 'Como se deslocar', nearestMetro: 'Metro mais perto', station: 'Estação', ticket: 'Bilhete', taxi: 'Táxi e TVDE', stop: 'Paragem {p}',
+    around: 'À volta', services: 'Serviços', ask: 'Pedir por mensagem', help: 'Ajuda', callNow: 'Ligar {n}', openSite: 'Abrir', before: 'Antes de sair', leaveBy: 'Saída até às {h}',
+    social: 'Fique em contacto', saveContact: 'Guardar contacto', share: 'Partilhar o guia', review: 'Avaliar a estadia', linkCopied: 'Ligação copiada.',
+    demoToast: 'Exemplo: na versão real, este botão abre {x}.', credits: 'Fotos e vídeos de exemplo', made: 'Guia digital feito pela Zipway.',
+    days: { instagram: 'o Instagram do alojamento', facebook: 'a página do alojamento', tiktok: 'o TikTok do alojamento', google: 'a ficha no Google', site: 'o site do alojamento', whatsapp: 'a conversa no WhatsApp', contacto: 'o contacto do alojamento', review: 'a página de avaliação' },
+  },
+  en: {
+    demo: 'A Zipway example with a fictional property.', demoOther: 'See the other example',
+    language: 'Language', slide: 'Image {n} of {t}', prev: 'Previous', next: 'Next', pause: 'Pause video', play: 'Play video',
+    nav: { essencial: 'Essentials', mapa: 'Map', transportes: 'Transport', volta: 'Nearby', casa: 'The flat', quarto: 'Room', servicos: 'Services', ajuda: 'Help', saida: 'Leaving', contactos: 'Contact' },
+    essentials: 'The essentials', network: 'Network', password: 'Password', copy: 'Copy', copied: 'Password copied.', copyFail: "Couldn't copy. Press and hold the password to select it.",
+    checkin: 'Check-in', checkout: 'Check-out', from: 'from {h}', until: 'by {h}',
+    message: 'Send a message', call: 'Call', address: 'Address', openMap: 'Open in maps', emergency: 'Emergency',
+    mapTitle: 'Your neighbourhood', mapHint: 'Tap a number to see what it is and how long the walk takes.', you: 'You are here', walk: '{n} min walk', uphill: 'uphill',
+    bigMap: 'Open large map', close: 'Close', gmaps: 'Google Maps', amaps: 'Apple Maps', mapCredit: 'Zipway 3D map. Data © OpenStreetMap.',
+    transport: 'Getting around', nearestMetro: 'Nearest metro', station: 'Station', ticket: 'Ticket', taxi: 'Taxi and ride-hailing', stop: 'Stop: {p}',
+    around: 'Nearby', services: 'Services', ask: 'Ask by message', help: 'Help', callNow: 'Call {n}', openSite: 'Open', before: 'Before you leave', leaveBy: 'Check out by {h}',
+    social: 'Stay in touch', saveContact: 'Save contact', share: 'Share this guide', review: 'Review your stay', linkCopied: 'Link copied.',
+    demoToast: 'Example: in the real guide, this button opens {x}.', credits: 'Example photos and videos', made: 'Digital guide made by Zipway.',
+    days: { instagram: "the property's Instagram", facebook: "the property's page", tiktok: "the property's TikTok", google: 'the Google listing', site: "the property's website", whatsapp: 'the WhatsApp chat', contacto: "the property's contact", review: 'the review page' },
+  },
+  es: {
+    demo: 'Ejemplo de Zipway con un alojamiento ficticio.', demoOther: 'Ver el otro ejemplo',
+    language: 'Idioma', slide: 'Imagen {n} de {t}', prev: 'Anterior', next: 'Siguiente', pause: 'Pausar vídeo', play: 'Ver vídeo',
+    nav: { essencial: 'Lo esencial', mapa: 'Mapa', transportes: 'Transporte', volta: 'Cerca', casa: 'Apartamento', quarto: 'Habitación', servicos: 'Servicios', ajuda: 'Ayuda', saida: 'Salida', contactos: 'Contacto' },
+    essentials: 'Lo esencial', network: 'Red', password: 'Contraseña', copy: 'Copiar', copied: 'Contraseña copiada.', copyFail: 'No se ha podido copiar. Mantenga pulsada la contraseña para seleccionarla.',
+    checkin: 'Entrada', checkout: 'Salida', from: 'desde las {h}', until: 'hasta las {h}',
+    message: 'Enviar mensaje', call: 'Llamar', address: 'Dirección', openMap: 'Abrir en el mapa', emergency: 'Emergencias',
+    mapTitle: 'Su barrio', mapHint: 'Toque un número para ver qué es y cuánto se tarda a pie.', you: 'Está aquí', walk: '{n} min a pie', uphill: 'cuesta arriba',
+    bigMap: 'Ver mapa grande', close: 'Cerrar', gmaps: 'Google Maps', amaps: 'Apple Maps', mapCredit: 'Mapa 3D de Zipway. Datos © OpenStreetMap.',
+    transport: 'Cómo moverse', nearestMetro: 'Metro más cercano', station: 'Estación', ticket: 'Billete', taxi: 'Taxi y VTC', stop: 'Parada: {p}',
+    around: 'Cerca', services: 'Servicios', ask: 'Pedir por mensaje', help: 'Ayuda', callNow: 'Llamar al {n}', openSite: 'Abrir', before: 'Antes de irse', leaveBy: 'Salida hasta las {h}',
+    social: 'Sigamos en contacto', saveContact: 'Guardar contacto', share: 'Compartir la guía', review: 'Valorar la estancia', linkCopied: 'Enlace copiado.',
+    demoToast: 'Ejemplo: en la guía real, este botón abre {x}.', credits: 'Fotos y vídeos de ejemplo', made: 'Guía digital creada por Zipway.',
+    days: { instagram: 'el Instagram del alojamiento', facebook: 'la página del alojamiento', tiktok: 'el TikTok del alojamiento', google: 'la ficha de Google', site: 'la web del alojamiento', whatsapp: 'el chat de WhatsApp', contacto: 'el contacto del alojamiento', review: 'la página de valoraciones' },
+  },
+  fr: {
+    demo: 'Un exemple Zipway avec un logement fictif.', demoOther: "Voir l'autre exemple",
+    language: 'Langue', slide: 'Image {n} sur {t}', prev: 'Précédente', next: 'Suivante', pause: 'Mettre en pause', play: 'Lire la vidéo',
+    nav: { essencial: 'Essentiel', mapa: 'Plan', transportes: 'Transports', volta: 'À côté', casa: 'Logement', quarto: 'Chambre', servicos: 'Services', ajuda: 'Aide', saida: 'Départ', contactos: 'Contact' },
+    essentials: "L'essentiel", network: 'Réseau', password: 'Mot de passe', copy: 'Copier', copied: 'Mot de passe copié.', copyFail: 'Copie impossible. Appuyez longuement sur le mot de passe pour le sélectionner.',
+    checkin: 'Arrivée', checkout: 'Départ', from: 'à partir de {h}', until: 'avant {h}',
+    message: 'Envoyer un message', call: 'Appeler', address: 'Adresse', openMap: 'Ouvrir le plan', emergency: 'Urgences',
+    mapTitle: 'Votre quartier', mapHint: "Touchez un numéro pour savoir ce que c'est et combien de temps il faut à pied.", you: 'Vous êtes ici', walk: '{n} min à pied', uphill: 'en montée',
+    bigMap: 'Agrandir le plan', close: 'Fermer', gmaps: 'Google Maps', amaps: 'Plans (Apple)', mapCredit: 'Plan 3D Zipway. Données © OpenStreetMap.',
+    transport: 'Se déplacer', nearestMetro: 'Métro le plus proche', station: 'Station', ticket: 'Billet', taxi: 'Taxi et VTC', stop: 'Arrêt : {p}',
+    around: 'À côté', services: 'Services', ask: 'Demander par message', help: 'Aide', callNow: 'Appeler le {n}', openSite: 'Ouvrir', before: 'Avant de partir', leaveBy: 'Départ avant {h}',
+    social: 'Restons en contact', saveContact: 'Enregistrer le contact', share: 'Partager le guide', review: 'Évaluer le séjour', linkCopied: 'Lien copié.',
+    demoToast: 'Exemple : dans le vrai guide, ce bouton ouvre {x}.', credits: "Photos et vidéos d'exemple", made: 'Guide numérique réalisé par Zipway.',
+    days: { instagram: "l'Instagram du logement", facebook: 'la page du logement', tiktok: 'le TikTok du logement', google: 'la fiche Google', site: 'le site du logement', whatsapp: 'la conversation WhatsApp', contacto: 'le contact du logement', review: "la page d'avis" },
+  },
+  de: {
+    demo: 'Ein Zipway-Beispiel mit einer erfundenen Unterkunft.', demoOther: 'Das andere Beispiel ansehen',
+    language: 'Sprache', slide: 'Bild {n} von {t}', prev: 'Zurück', next: 'Weiter', pause: 'Video anhalten', play: 'Video abspielen',
+    nav: { essencial: 'Wichtig', mapa: 'Karte', transportes: 'Verkehr', volta: 'In der Nähe', casa: 'Wohnung', quarto: 'Zimmer', servicos: 'Service', ajuda: 'Hilfe', saida: 'Abreise', contactos: 'Kontakt' },
+    essentials: 'Das Wichtigste', network: 'Netzwerk', password: 'Passwort', copy: 'Kopieren', copied: 'Passwort kopiert.', copyFail: 'Kopieren nicht möglich. Halten Sie das Passwort gedrückt, um es zu markieren.',
+    checkin: 'Anreise', checkout: 'Abreise', from: 'ab {h} Uhr', until: 'bis {h} Uhr',
+    message: 'Nachricht senden', call: 'Anrufen', address: 'Adresse', openMap: 'In Karten öffnen', emergency: 'Notruf',
+    mapTitle: 'Ihre Umgebung', mapHint: 'Tippen Sie auf eine Nummer: Sie sehen, was es ist und wie lange Sie zu Fuß brauchen.', you: 'Sie sind hier', walk: '{n} Min. zu Fuß', uphill: 'bergauf',
+    bigMap: 'Karte vergrößern', close: 'Schließen', gmaps: 'Google Maps', amaps: 'Apple Karten', mapCredit: 'Zipway-3D-Karte. Daten © OpenStreetMap.',
+    transport: 'Unterwegs', nearestMetro: 'Nächste Metro', station: 'Station', ticket: 'Fahrkarte', taxi: 'Taxi und Fahrdienste', stop: 'Haltestelle: {p}',
+    around: 'In der Nähe', services: 'Service', ask: 'Per Nachricht anfragen', help: 'Hilfe', callNow: '{n} anrufen', openSite: 'Öffnen', before: 'Vor der Abreise', leaveBy: 'Check-out bis {h} Uhr',
+    social: 'In Kontakt bleiben', saveContact: 'Kontakt speichern', share: 'Reiseführer teilen', review: 'Aufenthalt bewerten', linkCopied: 'Link kopiert.',
+    demoToast: 'Beispiel: Im echten Guide öffnet diese Schaltfläche {x}.', credits: 'Beispielfotos und -videos', made: 'Digitaler Guide von Zipway.',
+    days: { instagram: 'das Instagram der Unterkunft', facebook: 'die Seite der Unterkunft', tiktok: 'das TikTok der Unterkunft', google: 'den Google-Eintrag', site: 'die Website der Unterkunft', whatsapp: 'den WhatsApp-Chat', contacto: 'den Kontakt der Unterkunft', review: 'die Bewertungsseite' },
+  },
+};
+
+// Guia digital do quarto — monta a página a partir dos dados do alojamento (window.__GUIAS).
+// Sem cookies nem rastreio. Só guarda no próprio telemóvel o idioma escolhido e a lista de saída.
+
+
+const GUIAS = window.__GUIAS;              // { porto: {...}, lisboa: {...} }
+const DEMO = window.__DEMO !== false;      // na versão real de um cliente fica false
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = {
+  get(k) { try { return localStorage.getItem('zw-guia:' + k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem('zw-guia:' + k, v); } catch { /* sem armazenamento: segue sem guardar */ } },
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const saveData = navigator.connection && navigator.connection.saveData;
+
+// ---------- ícones ----------
+const P = {
+  wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.3a9.5 9.5 0 0 1 13 0M8.6 15.5a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z"/>',
+  chat: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.8A8.5 8.5 0 1 1 20.5 11.5z"/>',
+  phone: '<path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-6-6 19.5 19.5 0 0 1-3-8.6A2 2 0 0 1 3.3 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.3 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  pin: '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  alert: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.3"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/>',
+  metro: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 21l2-4M15.5 21l-2-4"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/>',
+  tram: '<rect x="5" y="6" width="14" height="12" rx="2"/><path d="M8 3h8M12 3v3M5 12h14M8 21l1.5-3M16 21l-1.5-3"/>',
+  train: '<rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M8 21l2-4M16 21l-2-4"/>',
+  funicular: '<path d="M3 20 21 6"/><rect x="8" y="9" width="8" height="6" rx="1.5" transform="rotate(-38 12 12)"/>',
+  plane: '<path d="M2.5 13.5 21 7.5c.9-.3 1.4.9.6 1.4L10 16l-5 4-1-1 2.5-4.5-4-1z"/>',
+  ticket: '<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3v4z"/><path d="M14 4v16" stroke-dasharray="2 2"/>',
+  car: '<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/>',
+  carrinho: '<path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',
+  farmacia: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7.5v9M7.5 12h9"/>',
+  multibanco: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  lavandaria: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6.5h2"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.3"/>',
+  clima: '<path d="M12 2v20M4.6 6.5l14.8 11M4.6 17.5l14.8-11M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2"/>',
+  agua: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  cozinha: '<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M9 4c0 2 1.5 2 1.5 4M13.5 4c0 2 1.5 2 1.5 4"/>',
+  lixo: '<path d="M4 7h16M9.5 7V4h5v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>',
+  regras: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  ruido: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  cofre: '<rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="12" cy="11.5" r="3.5"/><path d="M12 8v1M12 14v1M6 19v2M18 19v2"/>',
+  cafe: '<path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/>',
+  tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',
+  mala: '<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v6M15 11v6"/>',
+  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  limpeza: '<path d="M14 3 9 13M7 13h7l2 8H5z"/>',
+  berco: '<path d="M4 6v14M20 6v14M4 16h16M4 10h16M8 10v6M12 10v6M16 10v6"/>',
+  star: '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/>',
+  facebook: '<path d="M14 21v-8h3l.5-3.5H14V7.6c0-1 .3-1.7 1.8-1.7h1.8V2.8a24 24 0 0 0-2.7-.1c-2.6 0-4.4 1.6-4.4 4.6v2.2H7.6V13h2.9v8"/>',
+  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.7 2.3 4.4 5 4.6"/>',
+  google: '<path d="M20.5 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h4.8a4.2 4.2 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.6z"/><path d="M12 21c2.4 0 4.5-.8 5.9-2.2L15 16.6c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21zM7 13.8a5.4 5.4 0 0 1 0-3.5V8H4a9 9 0 0 0 0 8.1zM12 6.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 4 8l3 2.3c.7-2.1 2.7-3.7 5-3.7z"/>',
+  site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z"/>',
+  whatsapp: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.8A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 8.5c0 3.3 2.7 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.3-.5-2.4-1.6-2.9-2.9l1-1-1-2z"/>',
+  contacto: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/>',
+  chev: '<path d="m6 9 6 6 6-6"/>', check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>',
+  play: '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', home: '<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+};
+const ico = (n, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.info}</svg>`;
+
+// Lisboa: sete fases da lua, uma por parte do guia
+function moon(f) {
+  const r = 7.4, c = 9, rx = Math.abs(r * Math.cos(f * 2 * Math.PI)).toFixed(2);
+  const d = f <= 0.5
+    ? `M${c} ${c - r}A${r} ${r} 0 0 1 ${c} ${c + r}A${rx} ${r} 0 0 ${f < 0.25 ? 0 : 1} ${c} ${c - r}Z`
+    : `M${c} ${c - r}A${r} ${r} 0 0 0 ${c} ${c + r}A${rx} ${r} 0 0 ${f < 0.75 ? 0 : 1} ${c} ${c - r}Z`;
+  return `<svg class="moon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.4" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="${d}" fill="currentColor"/></svg>`;
+}
+const PHASES = [0.1, 0.2, 0.3, 0.42, 0.5, 0.64, 0.82];
+
+// Porto: azulejo desenhado em SVG (cobalto sobre branco), usado na faixa, na moldura do Wi-Fi e nos pins
+function azulejo(cor = '#1F45A3') {
+  const s = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><rect width='44' height='44' fill='#fff'/><g fill='none' stroke='${cor}' stroke-width='2.2'><path d='M0 11a11 11 0 0 0 11-11M33 0a11 11 0 0 0 11 11M44 33a11 11 0 0 0-11 11M11 44a11 11 0 0 0-11-11'/><circle cx='22' cy='22' r='7'/></g><g fill='${cor}'><path d='M22 6l3 6-3 3-3-3zM22 38l3-6-3-3-3 3zM6 22l6-3 3 3-3 3zM38 22l-6-3-3 3 3 3z'/><circle cx='22' cy='22' r='2.6'/></g></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+}
+
+// ---------- estado ----------
+let tema = (location.hash || '').replace('#', '');
+if (!GUIAS[tema]) tema = Object.keys(GUIAS)[0];
+let lang = store.get('lang') || (navigator.languages || [navigator.language]).map((l) => (l || '').slice(0, 2)).find((l) => UI[l]) || 'pt';
+const t = (o) => (o == null ? '' : typeof o === 'string' ? o : o[lang] ?? o.pt ?? '');
+const u = (k, vars = {}) => Object.entries(vars).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), UI[lang][k] ?? UI.pt[k] ?? k);
+
+const gmaps = (p) => p.q ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q)}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
+const amaps = (p) => p.q ? `https://maps.apple.com/?q=${encodeURIComponent(p.q)}` : `https://maps.apple.com/?q=${encodeURIComponent(p.nome || '')}&ll=${p.lat},${p.lon}`;
+const lum = (h) => { const c = h.replace('#', '').match(/../g).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const darken = (h, k) => '#' + h.replace('#', '').match(/../g).map((x) => Math.round(parseInt(x, 16) * (1 - k)).toString(16).padStart(2, '0')).join('');
+function chipColors(bg, fg) { let b = bg, k = 0; while (ratio(b, fg) < 4.5 && k < 0.5) { k += 0.04; b = fg.toUpperCase() === '#FFFFFF' ? darken(bg, k) : bg; if (fg.toUpperCase() !== '#FFFFFF') break; } return ratio(b, fg) >= 4.5 ? [b, fg] : [bg, ratio(bg, '#111111') > ratio(bg, '#FFFFFF') ? '#111111' : '#FFFFFF']; }
+const linesHtml = (ls = []) => ls.length ? `<span class="lines">${ls.map((l) => { const [b, f] = chipColors(l.cor, l.texto); return `<span class="line" style="background:${b};color:${f}">${esc(l.ref)}</span>`; }).join('')}</span>` : '';
+const walk = (min, sobe) => min == null ? '' : `<span class="min">${esc(u('walk', { n: min }))}${sobe ? ` <span class="up">(${esc(u('uphill'))})</span>` : ''}</span>`;
+
+// ---------- pins: afasta as etiquetas que se tocam; a linha-guia aponta sempre para o sítio certo ----------
+function layoutPins(g) {
+  // caixas em fração do mapa (o mapa é quadrado; 0,09 ≈ 35 px num ecrã de 390 px)
+  const src = g.mapa.pins, B = 0.09, out = {};
+  const boxes = g.pontos.filter((p) => src[p.id]).map((p) => {
+    const q = src[p.id]; out[p.id] = { x: q.x, y: q.y - 0.01, bx: q.bx, by: q.by };
+    return { o: out[p.id], w: B, h: B, fixed: false };
+  });
+  if (src.home) boxes.push({ o: { x: src.home.x, y: src.home.y - 0.045 }, w: 0.31, h: 0.09, fixed: true });
+  for (let it = 0; it < 300; it++) {
+    let moved = false;
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      if (a.fixed && b.fixed) continue;
+      const ox = (a.w + b.w) / 2 - Math.abs(a.o.x - b.o.x), oy = (a.h + b.h) / 2 - Math.abs(a.o.y - b.o.y);
+      if (ox <= 0 || oy <= 0) continue;
+      moved = true;
+      const horiz = ox < oy;
+      const sx = Math.sign(a.o.x - b.o.x) || 1, sy = Math.sign(a.o.y - b.o.y) || -1;
+      const d = (horiz ? ox : oy) + 0.002;
+      const [fa, fb] = a.fixed ? [0, 1] : b.fixed ? [1, 0] : [0.5, 0.5];
+      if (horiz) { a.o.x += sx * d * fa; b.o.x -= sx * d * fb; } else { a.o.y += sy * d * fa; b.o.y -= sy * d * fb; }
+    }
+    boxes.forEach((b) => { if (!b.fixed) { b.o.x = Math.min(1 - B / 2, Math.max(B / 2, b.o.x)); b.o.y = Math.min(1 - B / 2, Math.max(0.08, b.o.y)); } });
+    if (!moved) break;
+  }
+  if (src.home) out.home = src.home;
+  return out;
+}
+
+// ---------- página ----------
+function render() {
+  const g = GUIAS[tema];
+  const base = g.base;
+  const root = document.documentElement;
+  root.dataset.tema = g.tema;
+  root.lang = lang === 'pt' ? 'pt-PT' : lang;
+  root.style.setProperty('--tile', azulejo());
+  root.style.setProperty('--star', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>${P.star.replace('<path', "<path fill='black'")}</svg>`)}")`);
+  document.title = `${g.nome} · ${t(g.unidade)}`;
+
+  const isHotel = g.tema === 'lisboa';
+  const navKeys = ['essencial', 'mapa', 'transportes', 'volta', isHotel ? 'quarto' : 'casa', 'ajuda', 'saida'];
+  const mark = (i) => (isHotel ? moon(PHASES[i]) : '');
+  const others = Object.keys(GUIAS).filter((k) => k !== tema);
+
+  const slides = g.media.map((m, i) => `
+    <figure class="slide" role="group" aria-roledescription="slide" aria-label="${esc(u('slide', { n: i + 1, t: g.media.length }))}" style="margin:0">
+      ${m.tipo === 'video'
+        ? `<video muted playsinline loop preload="${i === 0 ? 'auto' : 'none'}" poster="${base + m.poster}" data-src="${base + m.src}" aria-label="${esc(t(m.alt))}"></video>`
+        : `<img src="${base + m.src}" alt="${esc(t(m.alt))}" ${i > 1 ? 'loading="lazy"' : ''} decoding="async" width="1080" height="1350">`}
+    </figure>`).join('');
+
+  const contactBlock = isHotel
+    ? `<li><span class="i">${ico('phone')}</span><span class="ti">${esc(t(g.rececao.papel))}</span><span class="tx">${esc(t(g.rececao.horario))}</span>
+         <span class="ac"><button class="btn main" data-demo="whatsapp">${ico('chat')}${esc(u('message'))}</button><button class="btn" data-demo="contacto">${ico('phone')}${esc(u('call'))}</button></span></li>`
+    : `<li><span class="i">${ico('chat')}</span><span class="ti">${esc(g.anfitriao.nome)}, ${esc(t(g.anfitriao.papel)).toLowerCase()}</span><span class="tx">${esc(t(g.anfitriao.horario))}</span>
+         <span class="ac"><button class="btn main" data-demo="whatsapp">${ico('chat')}${esc(u('message'))}</button><button class="btn" data-demo="contacto">${ico('phone')}${esc(u('call'))}</button></span></li>`;
+
+  const horarios = (g.horarios || []).map((h) => `<li><span class="i">${ico(h.valor.startsWith('7') ? 'cafe' : 'star')}</span><span class="ti">${esc(t(h.titulo))}, ${esc(h.valor)}</span><span class="tx">${esc(t(h.onde))}</span></li>`).join('');
+
+  const pins = layoutPins(g);
+  const leaders = `<svg class="leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${g.pontos.map((p) => { const q = pins[p.id]; return q ? `<line x1="${q.x * 100}" y1="${q.y * 100}" x2="${q.bx * 100}" y2="${q.by * 100}"/><circle cx="${q.bx * 100}" cy="${q.by * 100}" r=".7"/>` : ''; }).join('')}</svg>`;
+  const pinHtml = (big) => [leaders,
+    ...g.pontos.map((p, i) => {
+      const q = pins[p.id]; if (!q) return '';
+      return `<button class="pin${big ? '' : ' js-drop'}" style="left:${q.x * 100}%;top:${q.y * 100}%;--d:${i * 70}ms" data-poi="${p.id}" aria-label="${i + 1}. ${esc(p.nome)}"><b>${i + 1}</b></button>`;
+    }),
+    (() => { const q = pins.home; return q ? `<span class="pin home" style="left:${q.x * 100}%;top:${q.y * 100}%"><b>${ico('home')}${esc(u('you'))}</b></span>` : ''; })(),
+  ].join('');
+
+  const poiCards = g.pontos.map((p, i) => `
+    <button class="card" data-poi="${p.id}">
+      <span class="ph"><img src="${base}poi-${p.id}.webp" alt="" loading="lazy" decoding="async" width="800" height="600"><span class="pin n"><b>${i + 1}</b></span></span>
+      <span class="nm">${esc(p.nome)}</span>${walk(p.min, p.sobe)}
+    </button>`).join('');
+
+  const tr = g.transportes;
+  const grupos = tr.grupos.map((gr) => `
+    <h3 class="sub">${esc(t(gr.titulo))}</h3>
+    <ul class="rows">${gr.itens.map((it) => `
+      <li><span class="i">${ico(it.tipo)}</span>
+        <span class="ti">${esc(it.nome)} ${linesHtml(it.linhas)}</span>
+        <span class="tx">${esc(t(it.texto))}</span>
+        <span class="ac">${it.min != null ? `<span class="min">${esc(u('stop', { p: it.paragem }))}, ${esc(u('walk', { n: it.min }))}</span>` : ''}
+          <a class="btn" href="${gmaps(it)}" target="_blank" rel="noopener">${ico('pin')}${esc(u('openMap'))}</a></span></li>`).join('')}
+    </ul>`).join('');
+
+  const volta = g.volta.map((v) => {
+    const inner = `<span class="i">${ico(v.icone)}</span><span class="ti">${esc(t(v.titulo))}</span><span class="tx">${esc(t(v.nome))}${v.min != null ? `, ${esc(u('walk', { n: v.min }))}` : ''}</span>`;
+    return v.lat ? `<li class="go"><a href="${gmaps(v)}" target="_blank" rel="noopener">${inner}<span class="vh">. ${esc(u('openMap'))}</span>${ico('pin', 'ico go-i')}</a></li>` : `<li>${inner}</li>`;
+  }).join('');
+
+  const casa = g.casa.itens.map((c) => `
+    <details><summary><span class="i">${ico(c.icone)}</span><span>${esc(t(c.titulo))}</span>${ico('chev', 'ico chev')}</summary>
+      <div class="body">${c.lista ? `<ul>${c.lista.map((x) => `<li>${esc(t(x))}</li>`).join('')}</ul>` : `<p>${esc(t(c.texto))}</p>`}</div></details>`).join('');
+
+  const servicos = g.servicos.map((s) => `
+    <li><span class="i">${ico(s.icone)}</span><span class="ti">${esc(t(s.titulo))}</span><span class="tx">${esc(t(s.texto))}</span>
+      ${s.pedido ? `<span class="ac"><button class="btn" data-demo="whatsapp" data-msg="${esc(t(s.pedido))}">${ico('chat')}${esc(u('ask'))}</button></span>` : ''}</li>`).join('');
+
+  const ajuda = g.ajuda.map((a) => {
+    let ac = '';
+    if (a.tipo === 'tel') ac = `<a class="btn${a.valor === '112' ? ' main' : ''}" href="tel:${a.valor.replace(/\s/g, '')}">${ico('phone')}${esc(u('callNow', { n: a.valor }))}</a>`;
+    if (a.tipo === 'mapa') ac = `<a class="btn" href="${gmaps(a)}" target="_blank" rel="noopener">${ico('pin')}${esc(u('openMap'))}</a>${a.min ? walk(a.min) : ''}`;
+    if (a.tipo === 'link') ac = `<a class="btn" href="${a.url}" target="_blank" rel="noopener">${ico('site')}${esc(u('openSite'))}</a>`;
+    const icon = a.tipo === 'tel' ? (a.valor === '112' ? 'alert' : 'phone') : a.tipo === 'link' ? 'farmacia' : a.tipo === 'mapa' ? 'pin' : 'info';
+    return `<li><span class="i">${ico(icon)}</span><span class="ti">${esc(t(a.titulo))}</span><span class="tx">${esc(t(a.texto))}</span>${ac ? `<span class="ac">${ac}</span>` : ''}</li>`;
+  }).join('');
+
+  const done = JSON.parse(store.get('saida:' + tema) || '[]');
+  const saida = g.saidaLista.map((s, i) => `<li><label><input type="checkbox" data-i="${i}" ${done.includes(i) ? 'checked' : ''}><span>${esc(t(s))}</span></label></li>`).join('');
+  const redes = g.redes.map((r) => `<button class="btn" data-demo="${r}">${ico(r)}${{ instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', google: 'Google', site: 'Site', whatsapp: 'WhatsApp' }[r]}</button>`).join('');
+
+  $('#app').innerHTML = `
+  ${DEMO ? `<p class="demo"><span>${esc(u('demo'))}</span>${others.length ? `<a href="#${others[0]}">${esc(u('demoOther'))}</a>` : ''}</p>` : ''}
+  <header class="hero" aria-label="${esc(g.nome)}">
+    <div class="slides" tabindex="0" aria-label="${esc(t(g.unidade))}">${slides}</div>
+    <div class="hero-shade"></div>
+    <div class="hero-top"><span class="mark">${isHotel ? moon(0.5) : ''}${esc(g.cidade)}</span>
+      <button class="lang-btn" data-open="lang">${ico('globe')}<span class="vh">${esc(u('language'))}: </span>${lang.toUpperCase()}</button></div>
+    <div class="hero-text"><h1>${esc(g.nome)}</h1><p>${esc(t(g.unidade))}</p></div>
+    <div class="arrows"><button class="round p" data-go="-1" aria-label="${esc(u('prev'))}">${ico('left')}</button><button class="round n" data-go="1" aria-label="${esc(u('next'))}">${ico('right')}</button></div>
+    <div class="hero-ctrl"><button class="round" data-video hidden aria-label="${esc(u('pause'))}">${ico('pause')}</button><span class="count" aria-live="polite">1/${g.media.length}</span></div>
+    <div class="dots">${g.media.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+  </header>
+  <div class="band" style="background-image:var(--tile)"></div>
+  <nav class="nav" aria-label="${esc(g.nome)}"><ul>${navKeys.map((k, i) => `<li><a href="#${k}" data-sec="${k}">${mark(i)}${esc(UI[lang].nav[k])}</a></li>`).join('')}</ul></nav>
+
+  <main>
+  <p class="welcome">${esc(t(g.boasVindas))}</p>
+
+  <section class="sec" id="essencial" aria-labelledby="h-ess" style="padding-top:18px;border:0;margin:0">
+    <h2 id="h-ess">${mark(0)}${esc(u('essentials'))}</h2>
+    <div class="wifi"><div class="wifi-in"><div class="wifi-head">${ico('wifi')}Wi-Fi</div>
+      <dl><dt>${esc(u('network'))}</dt><dd>${esc(g.wifi.rede)}</dd><dt>${esc(u('password'))}</dt><dd id="pw">${esc(g.wifi.senha)}</dd></dl>
+      <button class="btn main" data-copy="${esc(g.wifi.senha)}">${esc(u('copy'))}</button></div></div>
+    <div class="times"><div><span class="k">${esc(u('checkin'))}</span><div class="t">${esc(g.entrada.hora)}</div></div><div><span class="k">${esc(u('checkout'))}</span><div class="t">${esc(g.saida.hora)}</div></div></div>
+    <p class="note">${esc(t(g.entrada.nota))}</p>
+    <ul class="rows">
+      ${contactBlock}
+      ${horarios}
+      <li><span class="i">${ico('pin')}</span><span class="ti">${esc(u('address'))}</span><span class="tx">${esc(g.morada.texto)}</span>
+        <span class="ac"><a class="btn" href="${gmaps(g.morada)}" target="_blank" rel="noopener">${ico('pin')}${esc(u('openMap'))}</a></span></li>
+      <li><span class="i">${ico('alert')}</span><span class="ti">${esc(u('emergency'))}</span><span class="tx">112</span><span class="ac"><a class="btn" href="tel:112">${ico('phone')}${esc(u('callNow', { n: '112' }))}</a></span></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="mapa" aria-labelledby="h-map">
+    <h2 id="h-map">${mark(1)}${esc(u('mapTitle'))}</h2>
+    <p class="lead">${esc(u('mapHint'))}</p>
+    <div class="map" style="container-type:size"><img src="${base + g.mapa.img}" srcset="${base + g.mapa.img} 1000w, ${base + g.mapa.img2x} 2000w" sizes="(min-width:480px) 480px, 100vw" alt="${esc(u('mapTitle'))}" width="1000" height="1000" loading="lazy">${pinHtml(false)}</div>
+    <div class="map-foot"><span>${esc(u('mapCredit'))}</span><button class="btn" data-open="full">${ico('expand')}${esc(u('bigMap'))}</button></div>
+    <div class="cards">${poiCards}</div>
+  </section>
+
+  <section class="sec" id="transportes" aria-labelledby="h-tr">
+    <h2 id="h-tr">${mark(2)}${esc(u('transport'))}</h2>
+    <div class="metro"><span class="k note" style="margin:0">${esc(u('nearestMetro'))}</span>
+      <div class="st">${esc(tr.metro.estacao)} ${linesHtml(tr.metro.linhas)}</div>
+      ${walk(tr.metro.min)}<p class="note" style="color:var(--ink)">${esc(t(tr.metro.texto))}</p></div>
+    <h3 class="sub">${ico('plane')} ${esc(t(tr.aeroporto.titulo))}</h3>
+    <ol class="steps" style="margin-top:16px">${tr.aeroporto.passos.map((s) => `<li>${linesHtml(s.linhas)}${esc(t(s.texto))}</li>`).join('')}</ol>
+    <p class="box"><b>${esc(u('ticket'))}.</b> ${esc(t(tr.aeroporto.bilhete))}</p>
+    <p class="note">${esc(t(tr.aeroporto.alternativa))}</p>
+    ${grupos}
+    <h3 class="sub">${esc(u('taxi'))}</h3><p class="lead">${esc(t(tr.taxi))}</p>
+    <p class="checked">${esc(t(tr.verificado))}</p>
+  </section>
+
+  <section class="sec" id="volta" aria-labelledby="h-vol">
+    <h2 id="h-vol">${mark(3)}${esc(u('around'))}</h2>
+    <ul class="rows">${volta}</ul>
+    <h3 class="sub">${esc(t(g.sugestoes.titulo))}</h3>
+    <ul class="tips">${g.sugestoes.itens.map((s) => `<li>${esc(t(s))}</li>`).join('')}</ul>
+  </section>
+
+  <section class="sec" id="${isHotel ? 'quarto' : 'casa'}" aria-labelledby="h-casa">
+    <h2 id="h-casa">${mark(4)}${esc(t(g.casa.titulo))}</h2>
+    <div class="acc">${casa}</div>
+    <h3 class="sub">${esc(u('services'))}</h3>
+    <ul class="rows">${servicos}</ul>
+  </section>
+
+  <section class="sec" id="ajuda" aria-labelledby="h-aj">
+    <h2 id="h-aj">${mark(5)}${esc(u('help'))}</h2>
+    <ul class="rows">${ajuda}</ul>
+  </section>
+
+  <section class="sec" id="saida" aria-labelledby="h-sa">
+    <h2 id="h-sa">${mark(6)}${esc(u('before'))}</h2>
+    <p class="big-time">${esc(g.saida.hora)}</p><p class="note">${esc(u('leaveBy', { h: g.saida.hora }))}</p>
+    <ul class="check">${saida}</ul>
+    <h3 class="sub">${esc(u('social'))}</h3>
+    <div class="social">${redes}</div>
+    <div class="acts"><button class="btn main wide" data-demo="review">${ico('star')}${esc(u('review'))}</button>
+      <button class="btn wide" data-demo="contacto">${ico('contacto')}${esc(u('saveContact'))}</button>
+      <button class="btn wide" data-share>${ico('share')}${esc(u('share'))}</button></div>
+  </section>
+
+  </main>
+  <footer class="foot"><p>${esc(u('made'))} ${esc(u('mapCredit'))}</p>
+    <details><summary>${esc(u('credits'))}</summary><ul>${g.creditos.map((c) => `<li><a href="${c.fonte}" target="_blank" rel="noopener">${esc(c.autor)}</a>, Pexels</li>`).join('')}</ul></details>
+  </footer>`;
+
+  wire(g);
+}
+
+// ---------- comportamento ----------
+let io, navIo;
+function wire(g) {
+  const sl = $('.slides'); const slides = [...sl.children]; const dots = [...document.querySelectorAll('.dots i')];
+  const count = $('.count'); const vbtn = $('[data-video]');
+  let cur = 0, userPaused = false;
+  const setPlayIcon = (playing) => { vbtn.innerHTML = ico(playing ? 'pause' : 'play'); vbtn.setAttribute('aria-label', u(playing ? 'pause' : 'play')); };
+  const activate = (i) => {
+    cur = i; count.textContent = `${i + 1}/${slides.length}`;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    slides.forEach((s, k) => {
+      const v = s.querySelector('video'); if (!v) return;
+      if (k === i) {
+        if (!v.src) { v.src = v.dataset.src; }
+        vbtn.hidden = false;
+        if (!reduced && !saveData && !userPaused) v.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
+        else setPlayIcon(false);
+      } else v.pause();
+    });
+    if (!slides[i].querySelector('video')) vbtn.hidden = true;
+  };
+  io?.disconnect();
+  io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > 0.6) activate(slides.indexOf(e.target)); }), { root: sl, threshold: [0.6] });
+  slides.forEach((s) => io.observe(s));
+  activate(0);
+  vbtn.onclick = () => { const v = slides[cur].querySelector('video'); if (!v) return; if (v.paused) { userPaused = false; v.play(); setPlayIcon(true); } else { userPaused = true; v.pause(); setPlayIcon(false); } };
+  document.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => sl.scrollTo({ left: sl.clientWidth * Math.max(0, Math.min(slides.length - 1, cur + +b.dataset.go)), behavior: reduced ? 'auto' : 'smooth' }));
+  sl.onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); sl.scrollTo({ left: sl.clientWidth * Math.max(0, Math.min(slides.length - 1, cur + (e.key === 'ArrowRight' ? 1 : -1))) }); } };
+
+  // pins caem quando o mapa entra no ecrã (o único momento animado da página)
+  const map = $('.map');
+  const pinsEls = [...map.querySelectorAll('.js-drop')];
+  if (!reduced) {
+    pinsEls.forEach((p) => (p.style.opacity = 0));
+    const mio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { pinsEls.forEach((p) => { p.style.opacity = ''; p.style.animationDelay = p.style.getPropertyValue('--d'); p.classList.add('drop'); }); mio.disconnect(); } }), { threshold: 0.35 });
+    mio.observe(map);
+  }
+
+  // secção atual na navegação
+  const links = [...document.querySelectorAll('.nav a')];
+  navIo?.disconnect();
+  navIo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => { const on = a.dataset.sec === e.target.id; a.setAttribute('aria-current', on); if (on) { const ul = a.closest('ul'); ul.scrollTo({ left: a.parentElement.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }); } }); }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.sec').forEach((s) => navIo.observe(s));
+}
+
+function toast(msg) {
+  document.querySelector('.toast')?.remove();
+  const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 3200);
+}
+
+function sheet(html, labelledby) {
+  const prev = document.activeElement;
+  const s = document.createElement('div'); s.className = 'scrim';
+  s.innerHTML = `<div class="sheet sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="${labelledby}">${html}<button class="round x" data-close aria-label="${esc(u('close'))}" style="background:rgba(0,0,0,.45)">${ico('x')}</button></div>`;
+  const close = () => { s.remove(); document.removeEventListener('keydown', onKey); prev?.focus?.(); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  s.addEventListener('click', (e) => { if (e.target === s || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(s);
+  s.querySelector('[data-close]').focus();
+  return { el: s, close };
+}
+
+function openPoi(id) {
+  const g = GUIAS[tema]; const i = g.pontos.findIndex((p) => p.id === id); const p = g.pontos[i]; if (!p) return;
+  const coords = p.lat ? { lat: p.lat, lon: p.lon, nome: p.nome } : { q: p.nome + ', ' + g.cidade, nome: p.nome };
+  sheet(`<div class="ph"><img src="${g.base}poi-${p.id}.webp" alt=""></div>
+    <div class="in"><h3 id="poi-h"><span class="pin"><b>${i + 1}</b></span>${esc(p.nome)}</h3>${walk(p.min, p.sobe)}
+      <p>${esc(t(p.texto))}</p>
+      <div class="acts"><a class="btn main" href="${gmaps(coords)}" target="_blank" rel="noopener">${esc(u('gmaps'))}</a><a class="btn" href="${amaps(coords)}" target="_blank" rel="noopener">${esc(u('amaps'))}</a></div></div>`, 'poi-h');
+}
+
+function openLang() {
+  const { el, close } = sheet(`<div class="in"><h3 id="lang-h">${ico('globe')} ${esc(u('language'))}</h3></div>
+    <ul class="langs">${LANGS.map((l) => `<li><button data-lang="${l.code}" aria-pressed="${l.code === lang}" lang="${l.code}">${l.label}${l.code === lang ? ico('check') : ''}</button></li>`).join('')}</ul>`, 'lang-h');
+  el.querySelector('.x').style.background = 'var(--chip)'; el.querySelector('.x').style.color = 'var(--ink)';
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (!b) return; lang = b.dataset.lang; store.set('lang', lang); close(); render(); });
+}
+
+function openFull() {
+  const g = GUIAS[tema]; const pins = layoutPins(g);
+  const html = `<div class="full" role="dialog" aria-modal="true" aria-label="${esc(u('mapTitle'))}">
+    <div class="full-bar"><strong>${esc(u('mapTitle'))}</strong><button class="btn" data-close>${ico('x')}${esc(u('close'))}</button></div>
+    <div class="full-scroll"><div class="full-map" style="container-type:size"><img src="${g.base + g.mapa.img2x}" alt="${esc(u('mapTitle'))}" width="2000" height="2000">
+      <svg class="leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${g.pontos.map((p) => { const q = pins[p.id]; return q ? `<line x1="${q.x * 100}" y1="${q.y * 100}" x2="${q.bx * 100}" y2="${q.by * 100}"/><circle cx="${q.bx * 100}" cy="${q.by * 100}" r=".5"/>` : ''; }).join('')}</svg>
+      ${g.pontos.map((p, i) => { const q = pins[p.id]; return q ? `<button class="pin" style="left:${q.x * 100}%;top:${q.y * 100}%" data-poi="${p.id}" aria-label="${i + 1}. ${esc(p.nome)}"><b>${i + 1}</b></button>` : ''; }).join('')}
+      ${pins.home ? `<span class="pin home" style="left:${pins.home.x * 100}%;top:${pins.home.y * 100}%"><b>${ico('home')}${esc(u('you'))}</b></span>` : ''}
+    </div></div></div>`;
+  const w = document.createElement('div'); w.innerHTML = html; const el = w.firstElementChild; document.body.appendChild(el);
+  const sc = el.querySelector('.full-scroll');
+  const hp = pins.home || { x: 0.5, y: 0.5 };
+  requestAnimationFrame(() => { sc.scrollLeft = sc.scrollWidth * hp.x - sc.clientWidth / 2; sc.scrollTop = sc.scrollHeight * hp.y - sc.clientHeight / 2; });
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  el.querySelector('[data-close]').onclick = close;
+  el.querySelector('[data-close]').focus();
+}
+
+document.addEventListener('click', async (e) => {
+  const poi = e.target.closest('[data-poi]'); if (poi) { openPoi(poi.dataset.poi); return; }
+  const op = e.target.closest('[data-open]');
+  if (op) { if (op.dataset.open === 'lang') openLang(); if (op.dataset.open === 'full') openFull(); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    try { await navigator.clipboard.writeText(cp.dataset.copy); toast(u('copied')); }
+    catch { const r = document.createRange(); r.selectNodeContents($('#pw')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast(u('copyFail')); }
+    return;
+  }
+  const dm = e.target.closest('[data-demo]'); if (dm) { toast(u('demoToast', { x: UI[lang].days[dm.dataset.demo] || UI.pt.days[dm.dataset.demo] })); return; }
+  if (e.target.closest('[data-share]')) {
+    const url = location.href;
+    try { if (navigator.share) { await navigator.share({ title: GUIAS[tema].nome, url }); return; } } catch { /* recusado: copia */ }
+    try { await navigator.clipboard.writeText(url); toast(u('linkCopied')); } catch { toast(url); }
+  }
+});
+document.addEventListener('change', (e) => {
+  const c = e.target.closest('.check input'); if (!c) return;
+  const done = [...document.querySelectorAll('.check input')].map((x, i) => (x.checked ? i : -1)).filter((i) => i >= 0);
+  store.set('saida:' + tema, JSON.stringify(done));
+});
+addEventListener('hashchange', () => {
+  const h = location.hash.replace('#', '');
+  if (GUIAS[h] && h !== tema) { tema = h; render(); scrollTo(0, 0); }
+});
+
+render();
+</script>
+</body>
+</html>
