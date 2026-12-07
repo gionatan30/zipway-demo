@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1712">
+<title>Fidelidade digital · exemplo Forno 48</title>
+<style>@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 700;font-display:swap;src:url(fontes/bodoni-moda-italic-400_700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 700;font-display:swap;src:url(fontes/bodoni-moda-normal-400_700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fontes/instrument-sans-normal-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<style>
+/* Forno 48, cartão de fidelidade: uma pizza de 10 fatias que se enche a cada carimbo.
+   Mesma identidade do menu (verde-garrafa, marfim, latão, Bodoni), noite de forno. */
+:root{--bg:#0E1712;--bg2:#16241C;--paper:#F3F0E7;--paper2:#E6E2D5;--ink:#17201B;--muted:#5A635C;--accent:#1E4D3B;--brass:#C9A866;--brass-d:#9A7836;--sauce:#D9412B;--cheese:#F4E2A6;--basil:#3F8A4A;--crust:#D9A961;--bad:#9B2C2C;
+ --display:'Bodoni Moda','Didot',Georgia,serif;--body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:400 16px/1.5 var(--body);color:#ECE8DC;background:radial-gradient(120% 60% at 50% -10%,#24392D 0%,var(--bg) 60%) no-repeat,var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2.5px solid var(--brass);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.wrap{max-width:440px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mark{font:italic 500 30px/1 var(--display);letter-spacing:-.02em}
+.sub{display:block;font:500 13px/1.3 var(--body);color:#A8B3AA;margin-top:3px}
+.tag{font:600 12px var(--body);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px;color:#E6CF9C}
+
+/* cartão */
+.card{position:relative;margin-top:20px;background:var(--paper);color:var(--ink);border-radius:26px;padding:22px 20px 20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid var(--brass-d);border-radius:19px;opacity:.55;pointer-events:none}
+.card h1{margin:0;font:italic 500 26px/1.1 var(--display);color:var(--accent);text-wrap:balance}
+.card .lead{margin:6px 0 0;color:var(--muted);font-size:15px}
+.pizza{position:relative;width:min(100%,320px);aspect-ratio:1;margin:12px auto 4px}
+.pizza svg{width:100%;height:100%;display:block;overflow:visible}
+.count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.count b{display:block;font:500 40px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink);}
+.count span{display:block;text-align:center;font:600 11px/1.2 var(--body);color:var(--muted);margin-top:2px}
+.slot{fill:rgba(154,120,54,.07);stroke:var(--brass-d);stroke-width:1.4;stroke-dasharray:3 4}
+.fill-g{transform-box:view-box}
+.fill-g.new{animation:press .7s cubic-bezier(.2,1.5,.35,1) both;transform-origin:100px 100px}
+@keyframes press{0%{opacity:0;transform:scale(1.35) rotate(-8deg)}55%{opacity:1;transform:scale(.97) rotate(1deg)}100%{opacity:1;transform:none}}
+.ring{fill:none;stroke:var(--brass);stroke-width:3;opacity:0;transform-origin:100px 100px}
+.ring.go{animation:ring .8s ease-out}
+@keyframes ring{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.18)}}
+.goal{display:flex;gap:12px;align-items:center;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--paper2)}
+.goal svg{flex:none;width:38px;height:38px}
+.goal p{margin:0;font-size:15px;line-height:1.35}
+.goal b{font-weight:600}
+.card.done{background:linear-gradient(160deg,#F6EDCB,#EBD9A2)}
+.card.done .goal{background:rgba(30,77,59,.12)}
+.ribbon{display:none;position:absolute;top:18px;right:-34px;transform:rotate(38deg);background:var(--accent);color:#F3F0E7;font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:5px 40px}
+.card.done .ribbon{display:block}
+
+.actions{display:grid;gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-weight:600;font-size:16px;padding:0 18px}
+.btn.main{background:var(--brass);color:#1A1408;border-color:transparent}
+.btn.main:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn svg{width:20px;height:20px}
+.note{margin:10px 2px 0;font-size:13.5px;color:#A8B3AA}
+
+h2{margin:30px 0 8px;font:italic 500 22px/1.1 var(--display)}
+.log{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.log li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.log .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(201,168,102,.18);color:var(--brass);font:500 15px var(--display)}
+.log time{color:#A8B3AA;font-size:13.5px;font-variant-numeric:tabular-nums}
+.log .empty{display:block;color:#A8B3AA;padding:14px 0;border:0}
+.how{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:15px;color:#D2D8CE}
+.how li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--brass);color:var(--brass);font:500 15px var(--display)}
+.foot{margin-top:26px;font-size:13px;color:#8F9A91}
+.link{background:none;border:0;padding:6px 0;color:#C9D3CA;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+
+/* PIN */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(5,9,7,.7);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both}
+.sheet{width:100%;max-width:440px;background:#F3F0E7;color:var(--ink);border-radius:26px 26px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.8,.2,1) both}
+.sheet h3{margin:0;font:italic 500 26px/1.1 var(--display);color:var(--accent)}
+.sheet p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.dots{display:flex;gap:14px;justify-content:center;margin:20px 0 14px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);transition:background .12s}
+.dots i.on{background:var(--accent)}
+.dots.bad{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{min-height:58px;border-radius:16px;border:0;background:#E6E2D5;font:500 26px var(--display);color:var(--ink)}
+.pad button:active{background:#D8D3C2;transform:scale(.97)}
+.pad .ghost{background:none;font:600 15px var(--body);color:var(--muted)}
+.hint{display:inline-block;margin-top:10px;font-size:13.5px;background:rgba(30,77,59,.12);color:var(--accent);padding:4px 10px;border-radius:999px;font-weight:600}
+.err{min-height:22px;margin-top:6px;text-align:center;color:var(--bad);font-size:14.5px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));translate:-50% 0;z-index:30;max-width:90vw;padding:12px 16px;border-radius:12px;background:#F3F0E7;color:var(--ink);font-size:14.5px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:up .25s both}
+@keyframes up{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div><span class="mark">Forno 48</span><span class="sub">Cartão de fidelidade</span></div>
+    <span class="tag">Exemplo</span>
+  </header>
+
+  <section class="card" id="card" aria-labelledby="t">
+    <span class="ribbon">Completo</span>
+    <h1 id="t">A décima pizza é por nossa conta.</h1>
+    <p class="lead">Um carimbo por cada pizza. À décima, uma Margherita da casa.</p>
+    <div class="pizza">
+      <svg id="svg" viewBox="0 0 200 200" role="img" aria-label="Pizza de 10 fatias; cada fatia cheia é um carimbo"></svg>
+      <div class="count" aria-live="polite"><div><b id="n">0</b><span id="of">de 10 carimbos</span></div></div>
+    </div>
+    <div class="goal">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#D9A961"/><circle cx="20" cy="20" r="14.5" fill="#D9412B"/><circle cx="20" cy="20" r="12" fill="#F4E2A6"/><path d="M20 12c3 2 4 6 0 10-4-4-3-8 0-10z" fill="#3F8A4A"/></svg>
+      <p id="goal"></p>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn main" id="stamp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v3H5zM6 14v4h12v-4M4 21h16"/></svg><span id="stampT">Pedir carimbo</span></button>
+    <button class="btn" id="wallet" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5v3H16a1.5 1.5 0 0 1 0-3z"/></svg>Guardar na Carteira (em breve)</button>
+  </div>
+  <p class="note" id="pinNote">Ao pagar, entregue o telemóvel à equipa: ela confirma com o PIN e o carimbo aparece aqui.</p>
+
+  <h2>Os seus carimbos</h2>
+  <ul class="log" id="log" aria-live="polite"></ul>
+
+  <h2>Como funciona</h2>
+  <ol class="how">
+    <li>Encoste o telemóvel à placa do balcão quando pagar.</li>
+    <li>A equipa confirma com o PIN. Não há mais nada para preencher.</li>
+    <li>O carimbo aparece na pizza. À décima, o prémio é seu.</li>
+  </ol>
+
+  <p class="foot">Exemplo da Zipway com uma pizzaria fictícia. Os carimbos ficam só neste telemóvel; não pedimos nome nem telefone. O PIN é fixo na demonstração.</p>
+  <button class="link" id="reset" type="button">Recomeçar a demonstração</button>
+</main>
+
+<script>
+const GOAL=10, PIN='1234', KEY='zw-fid-forno48';
+const $=(s,r=document)=>r.querySelector(s);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st; try{ st=JSON.parse(localStorage.getItem(KEY)||'null'); }catch{}
+st=(st&&typeof st.cur==='number')?st:{cur:0,hist:[]};
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch{} };
+const fmt=t=>{ const d=new Date(t); const h=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'); const hoje=new Date().toDateString()===d.toDateString(); return (hoje?'hoje':d.toLocaleDateString('pt-PT',{day:'numeric',month:'short'}))+', '+h; };
+const pol=(a,r)=>[100+r*Math.cos(a*Math.PI/180),100+r*Math.sin(a*Math.PI/180)];
+const wedge=(i,r0,r1,gap)=>{ const a0=-90+36*i+gap, a1=-90+36*(i+1)-gap; const [x0,y0]=pol(a0,r1),[x1,y1]=pol(a1,r1),[x2,y2]=pol(a1,r0),[x3,y3]=pol(a0,r0); return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r1} ${r1} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}A${r0} ${r0} 0 0 0 ${x3.toFixed(2)} ${y3.toFixed(2)}Z`; };
+function slice(i){ // fatia cheia: massa, molho, queijo e manjericão
+  const m=-90+36*i+18, [bx,by]=pol(m,68), [cx,cy]=pol(m,55), [ox,oy]=pol(m-7,80);
+  return `<g class="fill-g" data-i="${i}">
+    <path d="${wedge(i,37,96,1.2)}" fill="#D9A961"/>
+    <path d="${wedge(i,37,89,2.4)}" fill="#D9412B"/>
+    <path d="${wedge(i,37,85,4.2)}" fill="#F4E2A6"/>
+    <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="3" fill="#E8C877"/>
+    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.2" fill="#FBF1C8"/>
+    <path d="M${bx.toFixed(1)} ${(by-6).toFixed(1)}c6 3 7 9 0 14-7-5-6-11 0-14z" transform="rotate(${m+90} ${bx.toFixed(1)} ${by.toFixed(1)})" fill="#3F8A4A"/>
+  </g>`; }
+function draw(newIdx=-1){
+  const n=Math.min(st.cur,GOAL);
+  let s='<circle cx="100" cy="100" r="98" fill="none" stroke="#C9A866" stroke-width=".8" opacity=".6"/>';
+  for(let i=0;i<GOAL;i++) s+= i<n ? slice(i) : `<path class="slot" d="${wedge(i,37,96,1.6)}"/>`;
+  s+='<circle cx="100" cy="100" r="34" fill="#F3F0E7" stroke="#9A7836" stroke-width="1.2"/><circle cx="100" cy="100" r="31" fill="none" stroke="#C9A866" stroke-width=".7" opacity=".7"/><circle class="ring" id="ring" cx="100" cy="100" r="92"/>';
+  $('#svg').innerHTML=s;
+  if(newIdx>=0 && !reduced){ const g=$(`.fill-g[data-i="${newIdx}"]`); g&&g.classList.add('new'); const r=$('#ring'); r.classList.add('go'); }
+  $('#n').textContent=n; $('#of').textContent= n>=GOAL ? 'prémio pronto' : `de ${GOAL} carimbos`;
+  const done=n>=GOAL; $('#card').classList.toggle('done',done);
+  const falta=GOAL-n;
+  $('#goal').innerHTML= done ? '<b>Pizza Margherita por conta da casa.</b> Mostre este ecrã à equipa para a usar.' : `Faltam <b>${falta}</b> ${falta===1?'carimbo':'carimbos'} para uma <b>Margherita</b> da casa.`;
+  $('#stampT').textContent= done ? 'Usar o prémio' : 'Pedir carimbo';
+  $('#pinNote').textContent= done ? 'A equipa confirma com o PIN e o cartão recomeça do zero.' : 'Ao pagar, entregue o telemóvel à equipa: ela confirma com o PIN e o carimbo aparece aqui.';
+  const log=$('#log'); const items=st.hist.slice().reverse();
+  log.innerHTML= items.length ? items.map(h=>`<li><span class="n">${h.premio?'★':h.n}</span><span>${h.premio?'Prémio usado: Margherita':'Carimbo'}</span><time>${fmt(h.t)}</time></li>`).join('') : '<li class="empty">Ainda sem carimbos. O primeiro aparece aqui.</li>';
+}
+function toast(m){ document.querySelector('.toast')?.remove(); const e=document.createElement('div'); e.className='toast'; e.setAttribute('role','status'); e.textContent=m; document.body.appendChild(e); setTimeout(()=>e.remove(),2800); }
+
+function askPin(titulo,texto,ok){
+  let v=''; const prev=document.activeElement;
+  const s=document.createElement('div'); s.className='scrim';
+  s.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ph"><h3 id="ph">${titulo}</h3><p>${texto}</p><span class="hint">PIN de exemplo: ${PIN}</span>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="err" id="err" role="alert"></div>
+    <div class="pad">${[1,2,3,4,5,6,7,8,9].map(k=>`<button type="button" data-k="${k}" aria-label="${k}">${k}</button>`).join('')}<button type="button" class="ghost" data-c="1">Cancelar</button><button type="button" data-k="0" aria-label="0">0</button><button type="button" class="ghost" data-b="1" aria-label="Apagar">Apagar</button></div></div>`;
+  const close=()=>{ s.remove(); document.removeEventListener('keydown',key); prev&&prev.focus&&prev.focus(); };
+  const paint=()=>[...s.querySelectorAll('#dots i')].forEach((d,i)=>d.classList.toggle('on',i<v.length));
+  const press=k=>{ if(v.length>=4)return; v+=k; paint(); $('#err',s).textContent=''; if(v.length===4){ if(v===PIN){ if(navigator.vibrate)navigator.vibrate(40); close(); ok(); } else { const d=$('#dots',s); d.classList.remove('bad'); void d.offsetWidth; d.classList.add('bad'); $('#err',s).textContent='PIN errado. Tente outra vez.'; v=''; setTimeout(paint,380); } } };
+  const key=e=>{ if(e.key>='0'&&e.key<='9')press(e.key); else if(e.key==='Backspace'){v=v.slice(0,-1);paint();} else if(e.key==='Escape')close(); };
+  s.addEventListener('click',e=>{ if(e.target===s||e.target.closest('[data-c]'))return close(); const k=e.target.closest('[data-k]'); if(k)return press(k.dataset.k); if(e.target.closest('[data-b]')){v=v.slice(0,-1);paint();} });
+  document.addEventListener('keydown',key); document.body.appendChild(s); s.querySelector('[data-k="5"]').focus();
+}
+$('#stamp').onclick=()=>{
+  if(st.cur>=GOAL){
+    askPin('Usar o prémio','Equipa: introduza o PIN para dar a Margherita.',()=>{ st.hist.push({t:Date.now(),premio:true}); st.cur=0; save(); draw(); toast('Prémio usado. O cartão recomeça.'); });
+  } else {
+    askPin('Confirmar o carimbo','Equipa: introduza o PIN para carimbar esta compra.',()=>{
+      st.cur++; st.hist.push({t:Date.now(),n:st.cur}); save(); draw(st.cur-1);
+      toast(st.cur>=GOAL?'Cartão completo. A décima é por conta da casa.':`Carimbo ${st.cur} de ${GOAL}. Obrigado!`);
+    });
+  }
+};
+$('#reset').onclick=()=>{ st={cur:0,hist:[]}; save(); draw(); toast('Demonstração recomeçada.'); };
+draw();
+</script>
+</body>
+</html>
